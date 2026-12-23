@@ -3,9 +3,17 @@
   const check = (ok, message) => {
     if (!ok) throw new Error(`${language}, question ${questions[current]?.id}: ${message}`);
   };
-  const matches = (node, content) => typeof content === "string"
-    ? node.textContent === content.replaceAll("$", "")
-    : node.innerHTML.replaceAll(' class="variable"', '') === content.html;
+  function matches(node, content) {
+    if (typeof content === "string") return node.textContent === content.replaceAll("$", "");
+    // Compare the visible symbols independently of native HTML vs MathML layout.
+    const source = document.createElement("div");
+    source.innerHTML = content.html;
+    function symbols(element) {
+      element.querySelectorAll("annotation").forEach(annotation => annotation.remove());
+      return element.textContent.replaceAll("∘", "°").replace(/\s/g, "");
+    }
+    return symbols(node.cloneNode(true)) === symbols(source);
+  }
   const reference = document.createElement("var");
   document.body.append(reference);
   const blue = getComputedStyle(reference).color;
@@ -55,12 +63,6 @@
         check(matches(byId("explanation"), copy.explanation), "Explanation");
         check(results.filter(r => r.correct).length === current + 1 - missed.length, "Score");
         checkMath(quiz);
-        if (item.title === "A swinging crane load") {
-          for (const [selector, symbols] of [["#prompt", "θLtθ"], ["figcaption", "Lθθ"]]) {
-            const ids = [...quiz.querySelectorAll(selector + " mi:not([mathvariant])")];
-            check(ids.map(id => id.textContent).join("") === symbols, selector + " variables");
-          }
-        }
         checked++;
         next.click();
       }

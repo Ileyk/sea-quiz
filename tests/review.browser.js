@@ -45,7 +45,7 @@
   }
   const image = entries[0].querySelector("img");
   await image.decode();
-  check(image.getClientRects().length && entries[0].querySelector(".answer math"), "Missing figure or math");
+  check(image.getClientRects().length && entries[0].querySelector(".answer var"), "Missing figure or math");
   check(scores().every((value, i) => value === before[i]), "Review changed the scores");
 
   byId("again").click();
