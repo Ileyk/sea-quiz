@@ -257,11 +257,11 @@
       letter-spacing: -.024em;
     }
     #prompt { margin-top: 8px; font-size: 17px; font-weight: 400; }
-    #use:not(:empty) { margin-top: 8px; font-style: italic; }
+    .use:not(:empty) { margin-top: 8px; font-style: italic; }
     var { color: var(--blue); font-weight: 650; }
-    #prompt var, #use var { font-weight: inherit; }
+    #prompt var, .use var, #review var { font-weight: inherit; }
     .given { white-space: nowrap; }
-    #question, #prompt, #use, .label, #clue, #explanation, figcaption {
+    #question, #prompt, .use, .label, #clue, #explanation, figcaption, #review p {
       white-space: pre-line;
       overflow-wrap: anywhere;
     }
@@ -275,8 +275,8 @@
       white-space: normal;
     }
     .katex:has(math[display="block"]) { display: block; margin: .5em 0; }
-    #figure { margin: 16px 0 0; }
-    #figure img {
+    figure { margin: 16px 0 0; }
+    figure img {
       display: block;
       width: 100%;
       object-fit: contain;
@@ -396,6 +396,11 @@
     #final-score { color: var(--blue); font-size: 20px; font-weight: 650; margin: 4px 0 20px; }
     .topic-row { padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
     .topic-row b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    #review { text-align: left; margin-top: 20px; overflow-wrap: anywhere; }
+    #review h3 { margin: 0 0 8px; color: var(--ink); }
+    #review details { border-top: 1px solid var(--line); padding: 12px 0; }
+    #review summary { cursor: pointer; color: var(--blue); font-weight: 650; }
+    #review p:not(:empty) { margin-top: 8px; }
     #again { width: 100%; margin-top: 18px; }
     dialog {
       background: var(--paper);
@@ -694,8 +699,8 @@
           </button>
         </div>
         <h2 id="question" tabindex="-1" aria-describedby="prompt use"></h2>
-        <p id="prompt"></p>
-        <p id="use"></p>
+        <p class="prompt" id="prompt"></p>
+        <p class="use" id="use"></p>
         <figure id="figure" hidden></figure>
         <div class="options" id="options" role="group" aria-labelledby="prompt" aria-describedby="use"></div>
         <template id="option">
@@ -728,6 +733,20 @@
         <h2 id="complete" tabindex="-1">Quiz complete</h2>
         <p id="final-score"></p>
         <div id="breakdown"></div>
+        <section id="review" hidden>
+          <h3>Review missed questions</h3>
+          <div id="missed"></div>
+        </section>
+        <template id="review-item">
+          <details>
+            <summary></summary>
+            <p class="prompt"></p>
+            <p class="use"></p>
+            <figure hidden></figure>
+            <p><strong>Correct answer:</strong> <span class="answer"></span></p>
+            <p class="explanation"></p>
+          </details>
+        </template>
         <button class="primary" id="again">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#reset"/></svg>
           Try again
@@ -5518,8 +5537,7 @@
       element.replaceChildren(...parts);
     }
 
-    function showFigure(figure) {
-      const frame = byId("figure");
+    function showFigure(frame, figure) {
       frame.hidden = true;
       frame.replaceChildren();
       const src = figure?.src?.trim();
@@ -5570,6 +5588,20 @@
       hint.querySelector("span").textContent = show ? "Hide hint" : "Show hint";
     }
 
+    function showPrompt(container, item) {
+      showAnnotatedText(container.querySelector(".prompt"), item.prompt);
+      const use = container.querySelector(".use");
+      use.replaceChildren();
+      const needed = (item.use ?? []).map(symbol => ({symbol, name: constants[symbol].name}));
+      needed.push(...item.extraConstants ?? []);
+      needed.forEach(({symbol, name}, i) => {
+        use.append(i === 0 ? "Use the " : i === needed.length - 1 ? " and the " : ", the ",
+          name, "\u00a0", notation(symbol));
+      });
+      if (needed.length) use.append(".");
+      showFigure(container.querySelector("figure"), item.figure);
+    }
+
     function showQuestion() {
       const item = questions[current];
       delete quiz.dataset.outcome;
@@ -5579,17 +5611,7 @@
       byId("topic").textContent = item.topic;
       byId("topic-icon").setAttribute("href", "#" + item.icon);
       byId("question").textContent = item.title;
-      showAnnotatedText(byId("prompt"), item.prompt);
-      const use = byId("use");
-      use.replaceChildren();
-      const needed = (item.use ?? []).map(symbol => ({symbol, name: constants[symbol].name}));
-      needed.push(...item.extraConstants ?? []);
-      needed.forEach(({symbol, name}, i) => {
-        use.append(i === 0 ? "Use the " : i === needed.length - 1 ? " and the " : ", the ",
-          name, "\u00a0", notation(symbol));
-      });
-      if (needed.length) use.append(".");
-      showFigure(item.figure);
+      showPrompt(quiz, item);
       showText(byId("clue"), item.hint);
       byId("verdict").textContent = "";
       byId("explanation").textContent = "";
@@ -5648,6 +5670,18 @@
         row.append(name, value);
         breakdown.append(row);
       }
+      const missed = byId("missed");
+      results.forEach((correct, i) => {
+        if (correct) return;
+        const item = questions[i];
+        const entry = byId("review-item").content.firstElementChild.cloneNode(true);
+        entry.querySelector("summary").textContent = `Question ${i + 1}: ${item.title}`;
+        showPrompt(entry, item);
+        showText(entry.querySelector(".answer"), item.choices[item.correct]);
+        showText(entry.querySelector(".explanation"), item.explanation);
+        missed.append(entry);
+      });
+      byId("review").hidden = !missed.childElementCount;
       byId("complete").focus();
     }
 
@@ -5655,6 +5689,7 @@
       questions = drawQuestions(questions);
       current = 0;
       results.length = 0;
+      byId("missed").replaceChildren();
       byId("score").textContent = "0";
       byId("summary").hidden = true;
       byId("tools").hidden = false;
