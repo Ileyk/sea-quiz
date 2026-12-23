@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "initialization": "module",
+  "canvases": [
+    {
+      "id": "quiz-author",
+      "displayName": "Physics Quiz · Question editor",
+      "description": "Browse the Physics Quiz by topic or title, edit any question or add a new one with LaTeX, figures and constants.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "topic": { "type": "string", "minLength": 1, "description": "Start a new question in this topic, such as Fluid mechanics. Omit to browse the full bank." }
+        },
+        "additionalProperties": false
+      },
+      "actions": [
+        {
+          "name": "get_quiz_info",
+          "description": "Read the available topics, reference constants, full bank size and number added through the editor."
+        }
+      ]
+    }
+  ]
+}

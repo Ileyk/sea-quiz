@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Question bank · Physics Quiz</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script defer src="/katex.min.js"></script>
+  <script type="module" src="/editor.mjs"></script>
+</head>
+<body data-view="bank">
+  <svg width="0" height="0" class="symbols" aria-hidden="true">
+    <defs>
+      <g id="anchor"><circle cx="12" cy="5" r="3"/><path d="M12 8v14M7 11h10M2 14l3-1M2 14q1 6 10 8 9-2 10-8l-3-1"/></g>
+      <g id="search-icon"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></g>
+      <path id="back-arrow" d="M20 12H4m7-7-7 7 7 7"/>
+      <g id="all-topics"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g>
+      <path id="water" d="M2 6q2.5 2.5 5 0t5 0 5 0 5 0M2 12q2.5 2.5 5 0t5 0 5 0 5 0M2 18q2.5 2.5 5 0t5 0 5 0 5 0"/>
+      <path id="motion" d="M4 3v17h17M4 20 20 4M13 4h7v7"/>
+      <path id="oscillation" d="M1 12q3-16 6-1t6 0 6 1q1 5 4 0"/>
+      <path id="sound" d="M2 10v4M7 6v12M12 2v20M17 7v10M22 9v6"/>
+      <path id="heat" d="M9 13.5V5a3 3 0 0 1 6 0v8.5a5 5 0 1 1-6 0M12 11v7"/>
+      <path id="electricity" d="M14 2 4 14h7l-1 8 10-12h-7l1-8Z"/>
+      <g id="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      <path id="pencil" d="m15 5 4 4M4 16 17 3a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-6 2z"/>
+      <g id="eye"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3.3"/></g>
+      <path id="chevron" d="m6 9 6 6 6-6"/>
+      <path id="plus" d="M12 5v14M5 12h14"/>
+      <path id="cross" d="m6 6 12 12M6 18 18 6"/>
+      <path id="check" d="m4 12 5 5L20 6"/>
+      <g id="picture"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-5-5L5 21"/></g>
+      <g id="table"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M10 10v10"/></g>
+      <path id="bulb" d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4M12 17v-6m-2-2 2 2 2-2"/>
+      <path id="file" d="M14 2H5v20h14V7zM14 2v5h5M8 12h8M8 16h6"/>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#anchor"/></svg>
+        <div>
+          <div class="eyebrow" id="brand-label">Physics Quiz</div>
+          <button type="button" id="back"><svg viewBox="0 0 24 24"><use href="#back-arrow"/></svg>Question bank</button>
+          <h1 id="page-title" tabindex="-1">Question bank</h1>
+        </div>
+      </div>
+      <button type="button" id="new" class="primary" disabled><svg viewBox="0 0 24 24"><use href="#plus"/></svg>New question</button>
+      <div class="switch" role="group" aria-label="Editor view">
+        <button type="button" aria-pressed="true" id="write"><svg viewBox="0 0 24 24"><use href="#pencil"/></svg>Write</button>
+        <button type="button" aria-pressed="false" id="preview"><svg viewBox="0 0 24 24"><use href="#eye"/></svg>Preview</button>
+      </div>
+      <span class="course">Marine Engineering <span>·</span> FNB-UPC</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="bank">
+    <nav aria-label="Filter by topic">
+      <h2 class="eyebrow">Topics</h2>
+      <div id="topics"></div>
+    </nav>
+    <section aria-label="Questions">
+      <div class="filters">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#search-icon"/></svg>
+          <input type="search" id="search" aria-label="Search titles and questions" placeholder="Search titles and questions" autocomplete="off">
+        </div>
+        <div class="select">
+          <select id="filter" aria-label="Filter by topic"></select>
+          <svg viewBox="0 0 24 24"><use href="#chevron"/></svg>
+        </div>
+        <span id="count" role="status">Loading…</span>
+      </div>
+      <p id="bank-error" role="alert" hidden></p>
+      <div id="list"></div>
+      <div id="empty" hidden>
+        <h2>No matching questions</h2>
+        <button type="button" class="link" id="clear">Clear search and filters</button>
+      </div>
+    </section>
+  </main>
+
+  <main class="wrap" id="workspace">
+    <form id="editor" novalidate autocomplete="off">
+      <fieldset id="fields" disabled>
+        <div class="heading">
+          <label for="title">Short title</label>
+          <span id="title-help">Shown above the question in the quiz</span>
+        </div>
+        <input type="text" id="title" aria-describedby="title-help" required maxlength="80" placeholder="e.g. Mass of a floating buoy">
+        <label for="topic">Topic</label>
+        <div class="select">
+          <select id="topic" required></select>
+          <svg viewBox="0 0 24 24"><use href="#chevron"/></svg>
+        </div>
+
+        <div class="heading">
+          <label for="prompt">Question</label>
+          <span id="syntax" title="Use LaTeX in the question, figure caption, answers, hint, explanation and constant values. \(…\) and \[…\] work too."><code>$…$</code> inline <code>$$…$$</code> display</span>
+        </div>
+        <div class="composer">
+          <div class="toolbar" role="group" aria-label="Insert LaTeX into the question">
+            <button type="button" data-insert="inline" title="Inline formula" aria-label="Inline formula">$x$</button>
+            <button type="button" data-insert="block" title="Display formula" aria-label="Display formula">$$</button>
+            <span class="divider"></span>
+            <button type="button" data-insert="fraction" title="Fraction" aria-label="Fraction"><math><mfrac><mi>a</mi><mi>b</mi></mfrac></math></button>
+            <button type="button" data-insert="root" title="Square root" aria-label="Square root"><math><msqrt><mi>x</mi></msqrt></math></button>
+            <button type="button" data-insert="power" title="Power" aria-label="Power"><math><msup><mi>x</mi><mn>2</mn></msup></math></button>
+            <button type="button" data-insert="subscript" title="Subscript" aria-label="Subscript"><math><msub><mi>x</mi><mi>i</mi></msub></math></button>
+            <button type="button" data-insert="vector" title="Vector" aria-label="Vector"><math><mover><mi>v</mi><mo>→</mo></mover></math></button>
+            <span class="tex" aria-hidden="true">LaTeX</span>
+          </div>
+          <textarea id="prompt" required rows="4" maxlength="5000" spellcheck="false" aria-describedby="syntax"
+            placeholder="A buoy displaces $V = 0.8\,\mathrm{m}^3$ of seawater. What is its mass?"></textarea>
+          <div id="inline-preview" class="rich" hidden></div>
+        </div>
+        <div class="attachments">
+          <button type="button" id="pick" title="Choose, drop or paste a PNG, JPEG or WebP image up to 4 MB"><svg viewBox="0 0 24 24"><use href="#picture"/></svg><span>Add figure</span></button>
+          <input id="upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button type="button" id="constants" aria-expanded="false" aria-controls="constant-panel">
+            <svg viewBox="0 0 24 24"><use href="#table"/></svg><span>Add constants</span>
+          </button>
+        </div>
+        <div id="figure" class="panel" hidden>
+          <img id="thumbnail" alt="">
+          <div>
+            <b id="filename"></b>
+            <input id="alt" type="text" aria-label="Figure description" placeholder="Figure caption (optional)" maxlength="500">
+          </div>
+          <button type="button" class="remove" id="remove-figure" aria-label="Remove figure"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button>
+        </div>
+        <section id="constant-panel" class="panel" aria-label="Constants for this question" hidden>
+          <div class="select">
+            <select id="reference" aria-label="Add a quiz constant">
+              <option value="">Choose a quiz constant…</option>
+            </select>
+            <svg viewBox="0 0 24 24"><use href="#chevron"/></svg>
+          </div>
+          <div id="selected"></div>
+          <div id="custom"></div>
+          <button type="button" class="link" id="add-constant"><svg viewBox="0 0 24 24"><use href="#plus"/></svg>New constant</button>
+          <p>New constants appear only for this question.</p>
+        </section>
+
+        <div class="heading">
+          <h2 id="answers-title">Answers</h2>
+          <span id="mark-help">Select the correct answer</span>
+        </div>
+        <div id="answers" role="group" aria-labelledby="answers-title" aria-describedby="mark-help"></div>
+
+        <details id="notes">
+          <summary>
+            <svg viewBox="0 0 24 24"><use href="#bulb"/></svg>Hint &amp; explanation
+            <span>Optional</span><svg class="chevron" viewBox="0 0 24 24"><use href="#chevron"/></svg>
+          </summary>
+          <label for="hint">Hint</label>
+          <textarea id="hint" rows="2" maxlength="5000" placeholder="A nudge in the right direction"></textarea>
+          <label for="explanation">Explanation</label>
+          <textarea id="explanation" rows="3" maxlength="5000" placeholder="Shown after the student answers"></textarea>
+        </details>
+      </fieldset>
+    </form>
+
+    <aside aria-label="Question preview">
+      <div class="preview-pane">
+        <h2><svg viewBox="0 0 24 24"><use href="#eye"/></svg>Live preview</h2>
+        <article>
+          <div class="banner">
+            <strong>Physics Quiz</strong>
+            <span>Marine Engineering</span>
+            <svg class="scene" viewBox="0 0 440 120" fill="none" aria-hidden="true">
+              <circle cx="365" cy="46" r="25" fill="#fff5b6"/>
+              <path fill="#fff" opacity=".9" d="M213 36q3-9 12-6a14 14 0 0 1 27 1q12-3 14 5zM370 65q2-9 10-7a12 12 0 0 1 23-1q8-2 11 8z"/>
+              <path d="M277 28q6-2 9 3 2-6 9-6m6-8q5-1 7 2 2-4 7-4" stroke="#456d88" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M235 93 302 72l29 8 50-10 20 1 39-16v55H205Z" fill="#a5d4e9"/>
+              <path d="m342 95 39-15 29 2 30-13v40h-98Z" fill="#669dbb"/>
+              <path d="M0 88q45-4 99 2t112 0 109-1 120-4v35H0Z" fill="#3eb4d1"/>
+              <g transform="translate(255 12)">
+                <path d="M48 7v76M8 72h39" stroke="#17375e" stroke-width="2"/>
+                <path d="M45 14 8 69h37Z" fill="#fff"/><path d="m51 20 30 48-30 2Z" fill="#fff"/>
+                <path d="M51 20v50l8-1q-6-15-8-49" fill="#c2e0ee"/>
+                <path d="M47 7 29 11l18 5zM45 45 30 35l-6 9 21 13Z" fill="#fa7750"/>
+                <path d="m1 76 87-1-12 14H13Z" fill="#143d6b"/>
+                <path d="m5 80 79-1-3 3-73 1z" fill="#fff"/>
+              </g>
+              <path d="M0 100q30-7 91 1t112 0 91-1 84-1 62-3v24H0Z" fill="#117dc0"/>
+              <path d="M0 113q60-6 127 0t111-3 112 0 90-1v11H0Z" fill="#1259a4"/>
+              <path d="M34 96h29m168 11h34m59-5 20-2m45-8h26m-314 17h18" stroke="#b7f4ff" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="question">
+            <div id="view-topic" class="eyebrow"></div>
+            <h3 id="view-title" class="rich"></h3>
+            <p id="view-prompt" class="rich"></p>
+            <div id="view-constants"></div>
+            <figure id="view-figure" hidden>
+              <img id="view-image" alt="">
+              <figcaption id="view-caption" class="rich"></figcaption>
+            </figure>
+            <div id="view-answers"></div>
+            <section id="view-hint" hidden><h4>Hint</h4><p class="rich"></p></section>
+            <section id="view-explanation" hidden><h4>Explanation</h4><p class="rich"></p></section>
+          </div>
+        </article>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap bar">
+      <div id="destination"><svg viewBox="0 0 24 24"><use href="#file"/></svg>Saves to <code>index.html</code></div>
+      <div id="message" role="status" aria-live="polite" hidden></div>
+      <button id="save" class="primary" type="submit" form="editor" disabled>
+        <svg viewBox="0 0 24 24"><use href="#plus"/></svg><span>Add to quiz</span>
+      </button>
+    </div>
+  </footer>
+
+  <dialog id="discard" aria-labelledby="discard-title">
+    <h2 id="discard-title">Discard unsaved changes?</h2>
+    <p>Returning to the question bank will discard your edits.</p>
+    <div>
+      <button type="button" id="keep" autofocus>Keep editing</button>
+      <button type="button" id="leave">Discard changes</button>
+    </div>
+  </dialog>
+  <template id="topic-button">
+    <button type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use/></svg>
+      <span></span><small></small>
+    </button>
+  </template>
+  <template id="question-group">
+    <details open>
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use/></svg>
+        <b></b><small></small>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="#chevron"/></svg>
+      </summary>
+    </details>
+  </template>
+  <template id="question-link">
+    <button type="button" class="question-link">
+      <span><b></b><small></small></span>
+      <svg viewBox="0 0 24 24" role="img" aria-label="Has figure" class="has-figure"><use href="#picture"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pencil"/></svg>
+    </button>
+  </template>
+  <template id="answer-row">
+    <div class="answer">
+      <span class="letter"></span>
+      <input type="text" required maxlength="5000" placeholder="Enter an answer" spellcheck="false">
+      <label><input type="radio" name="correct" required><svg viewBox="0 0 24 24"><use href="#check"/></svg></label>
+    </div>
+  </template>
+  <template id="constant-row">
+    <div class="constant">
+      <label>Name<input type="text" class="name" required placeholder="Oil density" maxlength="100"></label>
+      <label>Symbol<input type="text" class="symbol" required placeholder="\rho_o" spellcheck="false" maxlength="100"></label>
+      <label>Value &amp; units<input type="text" class="value" required placeholder="850 kg/m³" spellcheck="false" maxlength="250"></label>
+      <button type="button" class="remove" aria-label="Remove constant"><svg viewBox="0 0 24 24"><use href="#cross"/></svg></button>
+    </div>
+  </template>
+  <template id="preview-row">
+    <div class="answer">
+      <span class="letter"></span><span class="rich"></span>
+      <svg viewBox="0 0 24 24" aria-label="Correct" role="img" hidden><use href="#check"/></svg>
+    </div>
+  </template>
+</body>
+</html>
