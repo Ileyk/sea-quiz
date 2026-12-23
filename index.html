@@ -10770,14 +10770,26 @@
       bank[icon].map(item => ({...item, icon}))
     );
 
-    function drawQuestions(previous = []) {
-      const pool = questionPool.filter(item => !previous.includes(item));
-      // Shuffle the entire eligible pool without grouping by topic.
-      for (let i = pool.length - 1; i > 0; i--) {
+    function shuffle(items) {
+      for (let i = items.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+        [items[i], items[j]] = [items[j], items[i]];
       }
-      return pool.slice(0, roundSize);
+      return items;
+    }
+
+    function drawQuestions(previous = []) {
+      const excluded = new Set(previous.map(item => item.id));
+      const pool = questionPool.filter(item => !excluded.has(item.id));
+      return shuffle(pool).slice(0, roundSize).map(item => {
+        // Keep the source indices so translations follow the same order all round.
+        const order = shuffle(item.choices.map((_, i) => i));
+        return {
+          ...item, order,
+          choices: order.map(i => item.choices[i]),
+          correct: order.indexOf(item.correct)
+        };
+      });
     }
 
     const byId = id => document.getElementById(id);
@@ -10862,7 +10874,8 @@
       }
       return {
         ...item, lang: language, title: copy.title, prompt: copy.prompt,
-        choices: copy.choices ?? item.choices, hint: copy.hint, explanation: copy.explanation,
+        choices: copy.choices?.map((_, i) => copy.choices[item.order?.[i] ?? i]) ?? item.choices,
+        hint: copy.hint, explanation: copy.explanation,
         figure: item.figure && {...item.figure, alt: copy.alt ?? item.figure.alt, caption: copy.caption ?? item.figure.caption},
         extraConstants: item.extraConstants?.map((extra, i) => ({...extra, name: copy.names?.[i] ?? extra.name}))
       };
