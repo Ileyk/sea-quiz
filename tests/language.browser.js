@@ -26,7 +26,7 @@
   next.click();
   options.children[rest[0].correct].click();
   select("en");
-  check(current === 1 && results.length === 2 && byId("score").textContent === "1", "Lost progress");
+  check(current === 1 && results.length === 2 && results.filter(r => r.correct).length === 1, "Lost progress");
   next.click();
   for (const q of rest.slice(1)) {
     check(questions[current] === q, "Reshuffled");
