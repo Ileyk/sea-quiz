@@ -3,9 +3,17 @@
   function check(condition, message) {
     if (!condition) throw new Error(message);
   }
+  function checkFooter() {
+    const footer = byId("tools");
+    const left = footer.getBoundingClientRect().left + parseFloat(getComputedStyle(footer).paddingLeft);
+    check(Math.abs(byId("languages").getBoundingClientRect().left - left) < 1, "Languages should align left");
+    check(!footer.querySelector("kbd, .keys"), "Unexpected keyboard hints");
+  }
+  checkFooter();
   function select(code) {
     const group = byId("languages");
     group.querySelector(`[lang="${code}"]`).click();
+    checkFooter();
     const active = group.querySelectorAll('[aria-pressed="true"]');
     check(active.length === 1 && active[0].lang === code && document.documentElement.lang === code, "Wrong locale");
   }
@@ -18,7 +26,7 @@
   check(!byId("clue").hidden && byId("clue").textContent === translations.ca[1].hint, "Hint changed state");
   check(byId("prompt").textContent === translations.ca[1].prompt, "Wrong prompt");
   check(options.children[2].textContent.includes("Arquimedes"), "Choice not translated");
-  options.children[0].click();
+  document.dispatchEvent(new KeyboardEvent("keydown", {key: "A"}));
   select("es-ES");
   check(options.children[0].classList.contains("wrong") && options.children[2].classList.contains("correct"), "Lost marks");
   check(byId("explanation").textContent === translations["es-ES"][1].explanation, "Missing feedback");

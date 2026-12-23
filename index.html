@@ -341,20 +341,6 @@
     }
     #languages button { width: 44px; color: var(--ink); }
     #languages button[aria-pressed="true"] { background: var(--primary); color: white; font-weight: 800; }
-    footer:has(#restart[hidden]) #languages { margin-inline: auto; }
-    .keys { display: flex; align-items: center; gap: 5px; }
-    kbd {
-      display: inline-block;
-      border: 1px solid var(--line);
-      border-bottom-width: 2px;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 12px;
-      font-weight: 600;
-      line-height: 17px;
-      background: var(--paper);
-    }
-    .keys span { margin: 0 11px 0 2px; }
     #restart { color: inherit; font-size: 13px; font-weight: 550; gap: 6px; }
     #restart .icon { width: 16px; height: 16px; }
     #summary { text-align: center; }
@@ -464,8 +450,6 @@
       .primary { gap: 8px; padding-inline: 16px; }
       .controls { font-size: 14px; gap: 10px; }
       [data-outcome] .controls { flex-direction: column; align-items: stretch; gap: 16px; }
-      .keys { display: none; }
-      footer { justify-content: center; }
     }
     @media (max-width: 480px) {
       body { padding: 12px; }
@@ -626,7 +610,6 @@
       </section>
     </article>
     <footer id="tools">
-      <div class="keys" hidden><kbd>A</kbd>–<kbd>D</kbd><span data-label="keyAnswer">Answer</span><kbd>Enter</kbd><span data-label="keyNext">Next</span></div>
       <div id="languages" role="group" aria-label="Language">
         <button lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
         <button lang="ca" aria-label="CA — Català" aria-pressed="false">CA</button>
@@ -10835,7 +10818,7 @@
         columns: ["Constant", "Symbol", "Value"], show: "Show hint", hide: "Hide hint",
         next: "Next question", results: "See results", yes: "Correct!", no: letter => `Not quite. ${letter} is correct.`,
         complete: "Quiz complete", review: "Review missed questions",
-        answer: "Correct answer", again: "Try again", keyAnswer: "Answer", keyNext: "Next", language: "Language",
+        answer: "Correct answer", again: "Try again", language: "Language",
         restart: "Restart quiz", reset: "Restart quiz?", cancel: "Cancel", confirm: "Restart",
         warning: (n, pool) => `This will clear your score and draw ${n} random questions from the pool of ${pool}.`,
         use: "Use the ", and: " and the ", separator: ", the ", topics: topicNames, constants: {}
@@ -10852,7 +10835,7 @@
         columns: ["Constant", "Símbol", "Valor"], show: "Mostra la pista", hide: "Amaga la pista",
         next: "Següent", results: "Resultats", yes: "Correcte!", no: letter => `La resposta correcta és la ${letter}.`,
         complete: "Qüestionari acabat", review: "Repassa les preguntes no encertades",
-        answer: "Resposta correcta", again: "Torna-ho a provar", keyAnswer: "Respon", keyNext: "Següent", language: "Idioma",
+        answer: "Resposta correcta", again: "Torna-ho a provar", language: "Idioma",
         restart: "Reinicia", reset: "Vols reiniciar el qüestionari?", cancel: "Cancel·la", confirm: "Reinicia",
         warning: (n, pool) => `S’esborrarà la puntuació i es triaran ${n} preguntes a l’atzar d’un total de ${pool}.`,
         use: "Dades: ", and: " i ", separator: ", ",
@@ -10878,7 +10861,7 @@
         columns: ["Constante", "Símbolo", "Valor"], show: "Mostrar pista", hide: "Ocultar pista",
         next: "Siguiente", results: "Resultados", yes: "¡Correcto!", no: letter => `La respuesta correcta es la ${letter}.`,
         complete: "Cuestionario terminado", review: "Repasa las preguntas no acertadas",
-        answer: "Respuesta correcta", again: "Volver a intentarlo", keyAnswer: "Responder", keyNext: "Siguiente", language: "Idioma",
+        answer: "Respuesta correcta", again: "Volver a intentarlo", language: "Idioma",
         restart: "Reiniciar", reset: "¿Reiniciar el cuestionario?", cancel: "Cancelar", confirm: "Reiniciar",
         warning: (n, pool) => `Se borrará la puntuación y se elegirán ${n} preguntas al azar de un total de ${pool}.`,
         use: "Datos: ", and: " y ", separator: ", ",
@@ -11109,7 +11092,7 @@
 
     function finish() {
       quiz.hidden = true;
-      byId("restart").hidden = document.querySelector(".keys").hidden = true;
+      byId("restart").hidden = true;
       byId("summary").hidden = false;
       showResults();
       byId("complete").focus();
@@ -11163,7 +11146,7 @@
       results.length = 0;
       byId("missed").replaceChildren();
       quiz.hidden = byId("summary").hidden = true;
-      byId("restart").hidden = document.querySelector(".keys").hidden = true;
+      byId("restart").hidden = true;
       intro.hidden = false;
       byId("scoring").focus();
       window.scrollTo(0, 0);
@@ -11171,7 +11154,7 @@
 
     byId("start").addEventListener("click", () => {
       intro.hidden = true;
-      byId("restart").hidden = document.querySelector(".keys").hidden = false;
+      byId("restart").hidden = false;
       quiz.hidden = false;
       showQuestion();
       byId("question").focus({preventScroll: true});
