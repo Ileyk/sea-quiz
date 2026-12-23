@@ -6,9 +6,9 @@ the **Numerical values** panel lists the constants needed for the round.
 
 ## Quiz layout and scoring
 
-In both light and dark modes, the header fades from dark blue on the left
-to warm amber on the right. The question counter and progress bar
-show how far you’ve progressed through the round.
+In both light and dark modes, a radial gradient fades from warm amber just
+beyond the upper-right corner to dark blue behind the title. The question
+counter and progress bar show how far you’ve progressed through the round.
 You still get feedback after each answer. Your score appears at the end of
 the round, alongside a breakdown by topic and a review of missed questions.
 
