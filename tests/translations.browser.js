@@ -5,7 +5,20 @@
   };
   const matches = (node, content) => typeof content === "string"
     ? node.textContent === content.replaceAll("$", "")
-    : node.innerHTML === content.html;
+    : node.innerHTML.replaceAll(' class="variable"', '') === content.html;
+  const reference = document.createElement("var");
+  document.body.append(reference);
+  const blue = getComputedStyle(reference).color;
+  reference.remove();
+  function checkMath(container) {
+    for (const token of container.querySelectorAll("math :is(mi, mn, mo, mtext)")) {
+      const expected = token.closest("msub") ||
+        (token.localName === "mi" && /^[A-Za-zΔθωλραξϕ]$/.test(token.textContent) &&
+          (!token.hasAttribute("mathvariant") || token.textContent === "Δ"));
+      check((getComputedStyle(token).color === blue) === Boolean(expected),
+        "Unexpected color for " + token.outerHTML);
+    }
+  }
   let checked = 0;
   let diagrams = 0;
   for (const code of ["ca", "es-ES", "en"]) {
@@ -40,9 +53,17 @@
         check(options.children[item.correct].classList.contains("correct"), "Wrong answer key");
         check(matches(byId("explanation"), copy.explanation), "Explanation");
         check(results.filter(r => r.correct).length === current + 1 - missed.length, "Score");
+        checkMath(quiz);
+        if (item.title === "A swinging crane load") {
+          for (const [selector, symbols] of [["#prompt", "θLtθ"], ["figcaption", "Lθθ"]]) {
+            const ids = [...quiz.querySelectorAll(selector + " mi:not([mathvariant])")];
+            check(ids.map(id => id.textContent).join("") === symbols, selector + " variables");
+          }
+        }
         checked++;
         next.click();
       }
+      checkMath(byId("missed"));
       const entries = [...byId("missed").children];
       check(entries.length === missed.length, "Review count");
       for (const [i, entry] of entries.entries()) {
