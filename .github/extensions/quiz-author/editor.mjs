@@ -56,6 +56,17 @@ byId("preview").onclick = () => {
     changeView("preview");
 };
 
+function markVariables(element) {
+    // The editor emits upright units and multi-letter functions as identifiers too.
+    for (const id of element.querySelectorAll("math mi")) {
+        const symbol = id.textContent;
+        if (symbol === "Δ" || (id.getAttribute("mathvariant") !== "normal" &&
+                /^\p{L}$/u.test(symbol) && symbol !== "π")) {
+            (id.closest("msub") ?? id).classList.add("variable");
+        }
+    }
+}
+
 function render(input, target, placeholder = "") {
     input.setCustomValidity("");
     input.removeAttribute("aria-invalid");
@@ -66,7 +77,10 @@ function render(input, target, placeholder = "") {
             givens: input === prompt && editing?.givens,
         });
         if (typeof value === "string") target.textContent = value || placeholder;
-        else target.innerHTML = value.html;
+        else {
+            target.innerHTML = value.html;
+            markVariables(target);
+        }
     } catch (error) {
         if (!(error instanceof InputError)) throw error;
         input.setCustomValidity(error.message);
