@@ -22,6 +22,12 @@ unanswered for 0 points. Skipping the last question ends the round.
 The results show the total score (which can be negative), answer counts,
 and correct answers with explanations for incorrect and skipped questions.
 
+## Keyboard shortcuts
+
+During a round, press **A**, **B**, **C** or **D** to select the matching
+answer. After answering, press **Enter** to advance to the next question
+or view the results after the last question.
+
 ## Run locally
 
 Download `index.html` or clone this repository, then open `index.html` in a
