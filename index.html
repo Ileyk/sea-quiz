@@ -8,6 +8,7 @@
   <style>
     :root {
       color-scheme: light dark;
+      --prose: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --page: #edf5fc;
       --contour: #c9e0f2;
       --paper: #fff;
@@ -75,7 +76,7 @@
       padding: 26px 16px;
       background: var(--page);
       color: var(--text);
-      font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 15px/1.5 var(--prose);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -219,11 +220,17 @@
       overflow-wrap: anywhere;
     }
     .label, .controls > div { min-width: 0; }
+    /* Keep native math layout, but draw identifiers in the surrounding italic face. */
+    .katex :is(mi.variable, msub.variable mi:not([mathvariant])) {
+      font-family: var(--prose);
+      font-style: italic;
+      text-transform: none;
+    }
     .katex {
-      display: inline-block;
+      display: inline-flex;
       max-width: 100%;
       overflow-x: auto;
-      vertical-align: middle;
+      vertical-align: baseline;
       letter-spacing: normal;
       white-space: normal;
     }
@@ -10925,19 +10932,23 @@
     }
 
 
+    function markVariables(element) {
+      // The editor emits upright units and multi-letter functions as identifiers too.
+      for (const id of element.querySelectorAll("math mi")) {
+        const symbol = id.textContent;
+        if (symbol === "Δ" || (id.getAttribute("mathvariant") !== "normal" &&
+            /^\p{L}$/u.test(symbol) && symbol !== "π")) {
+          (id.closest("msub") ?? id).classList.add("variable");
+        }
+      }
+    }
+
     // The editor pre-renders math so the quiz needs neither a network nor a TeX runtime.
     function showText(element, content) {
       if (typeof content === "string") element.textContent = content;
       else {
         element.innerHTML = content.html;
-        // The editor emits upright units and multi-letter functions as identifiers too.
-        for (const id of element.querySelectorAll("math mi")) {
-          const symbol = id.textContent;
-          if (symbol === "Δ" || (id.getAttribute("mathvariant") !== "normal" &&
-              /^\p{L}$/u.test(symbol) && symbol !== "π")) {
-            (id.closest("msub") ?? id).classList.add("variable");
-          }
-        }
+        markVariables(element);
       }
     }
 

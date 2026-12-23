@@ -1,5 +1,6 @@
 :root {
   color-scheme: light dark;
+  --prose: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   --paper: var(--background-color-default, light-dark(#fff, #101e30));
   --ink: var(--text-color-default, light-dark(#122e4e, #eef6ff));
   --muted: var(--text-color-muted, light-dark(#586f87, #a6bcd1));
@@ -26,7 +27,7 @@ body {
   flex-direction: column;
   background: linear-gradient(to right, var(--paper) 52%, var(--wash) 52%);
   color: var(--ink);
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--prose);
   font-size: var(--text-body-medium, 14px);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -225,8 +226,21 @@ h3 { font-size: 19px; line-height: 1.4; letter-spacing: -.018em; font-weight: 66
 .rich { white-space: pre-line; overflow-wrap: anywhere; min-width: 0; }
 .rich.empty { color: var(--muted); font-weight: 450; }
 .given { white-space: nowrap; }
-.given var { color: var(--blue); }
-.katex { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; white-space: normal; letter-spacing: normal; }
+var, math .variable { color: light-dark(#1464cb, #7cbcff); }
+/* Keep native math layout, but draw identifiers in the surrounding italic face. */
+.katex :is(mi.variable, msub.variable mi:not([mathvariant])) {
+  font-family: var(--prose);
+  font-style: italic;
+  text-transform: none;
+}
+.katex {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: baseline;
+  letter-spacing: normal;
+  white-space: normal;
+}
 .katex:has(math[display="block"]) { display: block; margin: .5em 0; }
 #view-figure { margin: 16px 0 0; }
 #view-image { display: block; margin: auto; max-width: 100%; max-height: 320px; object-fit: contain; }
