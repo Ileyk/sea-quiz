@@ -105,7 +105,7 @@ test("renaming an illustrated question leaves its original caption and math inta
     const title = "Updated illustration title";
     for (const original of questions.filter(q => q.figure)) {
         const edit = editableQuestion(original);
-        await saveQuestion(file, { ...edit, title, figure: { src: edit.figure.src, alt: edit.figure.alt } }, original.id);
+        await saveQuestion(file, { ...edit, title, figure: { src: edit.figure.src, alt: edit.figure.caption?.tex ?? edit.figure.alt } }, original.id);
         const saved = (await readQuiz(file)).questions.find(q => q.id === original.id);
         assert.deepEqual(saved, { ...original, title });
     }

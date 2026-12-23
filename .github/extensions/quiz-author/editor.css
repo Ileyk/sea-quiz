@@ -226,6 +226,8 @@ h3 { font-size: 19px; line-height: 1.4; letter-spacing: -.018em; font-weight: 66
 .rich { white-space: pre-line; overflow-wrap: anywhere; min-width: 0; }
 .rich.empty { color: var(--muted); font-weight: 450; }
 .given { white-space: nowrap; }
+.given sub { line-height: 0; }
+.given sub.upright { font-style: normal; }
 var, math .variable { color: light-dark(#1464cb, #7cbcff); }
 /* Keep native math layout, but draw identifiers in the surrounding italic face. */
 .katex :is(mi.variable, msub.variable mi:not([mathvariant])) {

@@ -131,7 +131,8 @@ function prepare(input, catalog, previous) {
     }
     if (figure != null) {
         const original = previous?.figure;
-        item.figure = original && original.src === figure.src && original.alt === figure.alt
+        item.figure = original && original.src === figure.src &&
+            (original.alt === figure.alt || (original.caption && original.caption.tex === figure.alt))
             ? original : checkFigure(figure);
     }
     return item;

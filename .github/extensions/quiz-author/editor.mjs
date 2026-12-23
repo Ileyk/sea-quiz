@@ -56,17 +56,6 @@ byId("preview").onclick = () => {
     changeView("preview");
 };
 
-function markVariables(element) {
-    // The editor emits upright units and multi-letter functions as identifiers too.
-    for (const id of element.querySelectorAll("math mi")) {
-        const symbol = id.textContent;
-        if (symbol === "Δ" || (id.getAttribute("mathvariant") !== "normal" &&
-                /^\p{L}$/u.test(symbol) && symbol !== "π")) {
-            (id.closest("msub") ?? id).classList.add("variable");
-        }
-    }
-}
-
 function render(input, target, placeholder = "") {
     input.setCustomValidity("");
     input.removeAttribute("aria-invalid");
@@ -79,7 +68,7 @@ function render(input, target, placeholder = "") {
         if (typeof value === "string") target.textContent = value || placeholder;
         else {
             target.innerHTML = value.html;
-            markVariables(target);
+            renderInlineNotation(target);
         }
     } catch (error) {
         if (!(error instanceof InputError)) throw error;
@@ -390,7 +379,7 @@ function openEditor(question, newTopic = filter.value) {
     }
     showConstants(Boolean(selected.size || custom.childElementCount));
     byId("notes").open = Boolean(question?.hint || question?.explanation);
-    setFigure(question?.figure?.src, "Saved figure", question?.figure?.alt);
+    setFigure(question?.figure?.src, "Saved figure", question?.figure?.caption?.tex ?? question?.figure?.alt);
     byId("save").querySelector("use").setAttribute("href", question ? "#check" : "#plus");
     byId("save").querySelector("span").textContent = question ? "Save changes" : "Add to quiz";
     savedDraft = JSON.stringify(draft());

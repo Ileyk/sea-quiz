@@ -28,6 +28,9 @@ async function readInput(req) {
 }
 
 export async function startServer(quiz, topic) {
+    const html = await readFile(quiz, "utf8");
+    const notation = html.match(/<script id="inline-notation">([\s\S]*?)<\/script>/)?.[1];
+    if (!notation) throw new Error("Missing inline notation renderer in index.html.");
     const server = createServer(async (req, res) => {
         res.setHeader("Cache-Control", "no-store");
         res.setHeader("X-Content-Type-Options", "nosniff");
@@ -39,6 +42,10 @@ export async function startServer(quiz, topic) {
         try {
             const host = `127.0.0.1:${server.address().port}`;
             if (req.headers.host !== host) return json(403, { error: "Open the local editor." });
+            if (req.method === "GET" && req.url === "/inline-notation.js") {
+                res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
+                return res.end(notation);
+            }
             if (req.method === "GET" && files.has(req.url)) {
                 const [file, type] = files.get(req.url);
                 const body = await readFile(new URL(file, import.meta.url));

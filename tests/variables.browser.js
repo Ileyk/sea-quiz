@@ -1,48 +1,67 @@
-// Run on a fresh quiz or in the Question editor with “A swinging crane load” open.
-// On narrow editor screens, check both Write and Preview.
-(() => {
+// Run on a fresh quiz or with any illustrated question open in the editor.
+// On narrow editor screens, run in both Write and Preview.
+(async () => {
   const editor = document.querySelector("#inline-preview");
-  if (!editor) {
-    questions = [questionPool.find(q => q.title === "A swinging crane load")];
-    byId("start").click();
-  }
-  const panels = editor ? [editor, document.querySelector("#view-prompt")] : [byId("prompt")];
-  const visible = panels.filter(panel => panel.getClientRects().length);
-  if (!visible.length) throw new Error("No visible question preview");
-
-  for (const panel of visible) {
-    const ids = [...panel.querySelectorAll("mi")];
+  const expected = {
+    "Loading a barge": ["m L B h0 h", "h0 L B m"],
+    "Crossing a channel": ["d v u t", "d u v"],
+    "A swinging crane load": ["θ0 L t θ", "L θ0 θ"],
+    "A ship’s whistle": ["L ξ f", "L x x L P x L x L"],
+    "An engine cycle": ["A B C A pA pC pB VA VB VC Qnet", "A B C A pA pC pB VA VB VC"],
+    "A compass near a cable": ["I Bc BH", "I BH Bc BH"],
+    "A diver’s torch": ["α nair θt", "ns nair α"],
+  };
+  let checked = 0;
+  function verify(panel, symbols) {
+    const vars = [...panel.querySelectorAll("var")];
+    const found = vars.map(v => v.textContent).join(" ");
+    if (found !== symbols) throw new Error(panel.id + " expected " + symbols + ", found " + found);
     const reference = document.createElement("var");
-    const baseline = document.createElement("span");
-    baseline.style.display = "inline-block";
-    // Keep the zero-width baseline probe on the same line as the equation.
-    const group = document.createElement("span");
-    group.style.whiteSpace = "nowrap";
-    for (const symbol of ["L", "t"]) {
-      const id = ids.find(node => node.textContent === symbol);
-      if (!id) throw new Error(panel.id + " missing " + symbol);
-      const equation = id.closest(".katex");
-      equation.before(group);
-      group.append(reference, baseline, equation);
-      try {
-        const actual = getComputedStyle(id);
+    reference.textContent = "\u2060"; // A zero-width word joiner keeps the probe on the same line.
+    try {
+      for (const variable of vars) {
+        variable.before(reference);
+        if (Math.abs(variable.getBoundingClientRect().top - reference.getBoundingClientRect().top) > 0.5) {
+          throw new Error(panel.id + " shifted baseline for " + variable.textContent);
+        }
+        const actual = getComputedStyle(variable);
         const expected = getComputedStyle(reference);
-        for (const key of ["color", "fontFamily", "fontSize", "fontStyle", "fontWeight"]) {
-          if (actual[key] !== expected[key]) throw new Error(panel.id + " " + symbol + " " + key);
+        for (const key of ["color", "fontFamily", "fontSize", "fontStyle", "fontWeight", "verticalAlign"]) {
+          if (actual[key] !== expected[key]) throw new Error(panel.id + " " + variable.textContent + " " + key);
         }
-        // Neither L nor t has a descender. Allow for fractional glyph metrics.
-        if (Math.abs(id.getBoundingClientRect().bottom - baseline.getBoundingClientRect().top) > 1) {
-          throw new Error(panel.id + " dropped baseline for " + symbol);
+        const sub = variable.querySelector("sub");
+        if (variable.textContent.length > 1 && (!sub ||
+            sub.getBoundingClientRect().bottom <= variable.getBoundingClientRect().bottom)) {
+          throw new Error(panel.id + " subscript " + variable.textContent);
         }
-      } finally {
-        group.replaceWith(equation);
       }
+    } finally {
+      reference.remove();
     }
-    const sub = panel.querySelector("msub");
-    if (getComputedStyle(sub).color !== getComputedStyle(ids[0]).color ||
-        sub.lastElementChild.getBoundingClientRect().bottom <= sub.firstElementChild.getBoundingClientRect().bottom) {
-      throw new Error(panel.id + " subscript formatting");
+    checked++;
+  }
+  if (editor) {
+    const [prompt, caption] = expected[document.querySelector("#title").value];
+    for (const [panel, symbols] of [[editor, prompt], [document.querySelector("#view-prompt"), prompt],
+                                    [document.querySelector("#view-caption"), caption]]) {
+      if (panel.getClientRects().length) verify(panel, symbols);
+    }
+  } else {
+    questions = questionPool.filter(q => q.figure);
+    byId("start").click();
+    for (const q of questions) {
+      const [prompt, caption] = expected[q.title];
+      for (const lang of ["ca", "es-ES", "en"]) {
+        setLanguage(lang);
+        await byId("figure").querySelector("img").decode();
+        verify(byId("prompt"), prompt);
+        verify(byId("figure").querySelector("figcaption"), caption);
+        if (byId("prompt").querySelector("math")) throw new Error("Non-native quantity in " + q.title);
+      }
+      options.children[0].click();
+      next.click();
     }
   }
-  return "Checked variables in " + visible.map(panel => panel.id).join(", ");
+  if (!checked) throw new Error("No visible question preview");
+  return "Checked " + checked + " panels";
 })();
