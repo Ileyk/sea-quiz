@@ -26,6 +26,7 @@
       restart();
       questions = questionPool.slice(start, start + roundSize);
       setLanguage(code);
+      byId("start").click();
       const missed = [];
       for (const item of questions) {
         const copy = code === "en" ? item : translations[code][item.id];

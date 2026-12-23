@@ -8,6 +8,7 @@
     // Zero rotates each list left by one. Near one leaves it unchanged.
     Math.random = () => 0;
     restart();
+    byId("start").click();
     const previous = questions.map(q => q.id);
     for (const q of questions) {
       const source = questionPool.find(item => item.id === q.id);
