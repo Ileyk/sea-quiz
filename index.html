@@ -371,11 +371,24 @@
     #feedback { font-size: 14px; }
     #verdict:not(:empty) { display: block; font-size: 16px; margin-bottom: 3px; }
     footer {
+      flex-wrap: wrap;
+      gap: 6px 12px;
       padding: 0 8px;
       margin: 12px auto -8px;
       color: var(--muted);
       font-size: 13px;
     }
+    #language-note { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    #languages {
+      display: flex;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--paper);
+      padding: 2px;
+    }
+    #languages button { width: 44px; color: var(--ink); }
+    #languages button[aria-pressed="true"] { background: var(--primary); color: white; font-weight: 800; }
+    footer:has(#restart[hidden]) #languages { margin-inline: auto; }
     .keys { display: flex; align-items: center; gap: 5px; }
     kbd {
       display: inline-block;
@@ -664,14 +677,14 @@
           <path d="M57 169h31m14 1h13m125 9q41-7 83-4m104 3h21m66-8h29m54 6h26" stroke="var(--sea)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
         </svg>
         <p class="brand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#anchor"/></svg>FNB-UPC</p>
-        <h1>Physics Quiz</h1>
-        <p class="subtitle">Marine Engineering</p>
+        <h1 data-label="title">Physics Quiz</h1>
+        <p class="subtitle" data-label="course">Marine Engineering</p>
       </header>
 
       <noscript><p class="content">Enable JavaScript in your browser to take the quiz offline.</p></noscript>
       <section class="content" id="quiz" aria-labelledby="question">
         <div class="stats">
-          <p>Question <span id="number"></span> <span class="total">of <span id="count"></span></span></p>
+          <p><span data-label="question">Question</span> <span id="number"></span> <span class="total"><span data-label="of">of</span> <span id="count"></span></span></p>
           <div class="score">
             <svg class="trophy" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 5H2q0 7 7 7m8-7h5q0 7-7 7M12 14v6m-5 1h10" stroke="#d88b0c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
@@ -679,7 +692,7 @@
               <path d="M6 3h6v11Q6 13 6 3" fill="#ffca41"/>
               <path d="M9 20v-2h6v2z" fill="#ffb51b"/>
             </svg>
-            <span>Score: <b id="score">0</b></span>
+            <span><span data-label="score">Score</span>: <b id="score">0</b></span>
           </div>
         </div>
         <div class="track" id="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0">
@@ -695,9 +708,10 @@
               <rect x="2" y="3" width="20" height="18" rx="2"/>
               <path d="M2 9h20M2 15h20M9 9v12m6-12v12"/>
             </svg>
-            Numerical values
+            <span data-label="values">Numerical values</span>
           </button>
         </div>
+        <p id="language-note" hidden></p>
         <h2 id="question" tabindex="-1" aria-describedby="prompt use"></h2>
         <p class="prompt" id="prompt"></p>
         <p class="use" id="use"></p>
@@ -730,11 +744,11 @@
       </section>
 
       <section class="content" id="summary" aria-labelledby="complete" hidden>
-        <h2 id="complete" tabindex="-1">Quiz complete</h2>
+        <h2 id="complete" tabindex="-1" data-label="complete">Quiz complete</h2>
         <p id="final-score"></p>
         <div id="breakdown"></div>
         <section id="review" hidden>
-          <h3>Review missed questions</h3>
+          <h3 data-label="review">Review missed questions</h3>
           <div id="missed"></div>
         </section>
         <template id="review-item">
@@ -749,21 +763,26 @@
         </template>
         <button class="primary" id="again">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#reset"/></svg>
-          Try again
+          <span data-label="again">Try again</span>
         </button>
       </section>
     </article>
     <footer id="tools">
-      <div class="keys"><kbd>A</kbd>–<kbd>D</kbd><span>Answer</span><kbd>Enter</kbd><span>Next</span></div>
+      <div class="keys"><kbd>A</kbd>–<kbd>D</kbd><span data-label="keyAnswer">Answer</span><kbd>Enter</kbd><span data-label="keyNext">Next</span></div>
+      <div id="languages" role="group" aria-label="Language">
+        <button lang="en" aria-label="EN — English" aria-pressed="true">EN</button>
+        <button lang="ca" aria-label="CA — Català" aria-pressed="false">CA</button>
+        <button lang="es-ES" aria-label="SP — Español de España" aria-pressed="false">SP</button>
+      </div>
       <button id="restart">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#reset"/></svg>
-        Restart quiz
+        <span data-label="restart">Restart quiz</span>
       </button>
     </footer>
   </main>
   <dialog id="values" aria-labelledby="values-title" closedby="any">
     <form method="dialog">
-      <h2 id="values-title">Numerical values</h2>
+      <h2 id="values-title" data-label="values">Numerical values</h2>
       <button aria-label="Close numerical values">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#cross"/></svg>
       </button>
@@ -776,11 +795,11 @@
     </table>
   </dialog>
   <dialog id="confirm" aria-labelledby="reset-title" aria-describedby="reset-description">
-    <h2 id="reset-title">Restart quiz?</h2>
+    <h2 id="reset-title" data-label="reset">Restart quiz?</h2>
     <p id="reset-description"></p>
     <form method="dialog">
-      <button value="cancel" autofocus>Cancel</button>
-      <button class="primary" value="restart">Restart</button>
+      <button value="cancel" autofocus data-label="cancel">Cancel</button>
+      <button class="primary" value="restart" data-label="confirm">Restart</button>
     </form>
   </dialog>
   <script type="application/json" id="quiz-catalog">
@@ -5472,16 +5491,110 @@
   ]
 }
   </script>
+  <script type="application/json" id="quiz-translations">
+  {
+    "ca": {
+      "1": {
+        "title": "Flotabilitat d’un vaixell de càrrega d’acer",
+        "prompt": "Quin principi explica l’empenta que manté a flotació un vaixell de càrrega d’acer?",
+        "choices": ["Principi de Bernoulli", "Llei de Pascal", "Principi d’Arquimedes", "Llei de Hooke"],
+        "hint": "Pensa en l’aigua que desplaça el buc.",
+        "explanation": "L’empenta és igual al pes de l’aigua desplaçada. Quan el vaixell sura en repòs, aquesta força equilibra el pes del vaixell."
+      },
+      "41": {
+        "title": "Velocitat d’una llanxa respecte al fons amb corrent transversal",
+        "prompt": "Una llanxa navega cap al nord a $v₁ = 4 m/s$ respecte a l’aigua. El corrent flueix cap a l’est a $v₂ = 3 m/s$. Quin és el mòdul de la velocitat de la llanxa respecte al fons?",
+        "hint": "Els dos vectors velocitat formen els catets d’un triangle rectangle.",
+        "explanation": "Suma vectorialment les velocitats cap al nord i cap a l’est. El mòdul de la resultant és √(4² + 3²) = 5 m/s."
+      },
+      "97": {
+        "title": "Període d’oscil·lació vertical d’una boia",
+        "prompt": "Una boia completa $N = 12$ oscil·lacions verticals en $Δt = 36 s$. Quin és el període del moviment?",
+        "hint": "El període és el temps que dura un cicle complet.",
+        "explanation": "Divideix el temps transcorregut pel nombre de cicles: T = 36 / 12 = 3.0 s."
+      },
+      "131": {
+        "title": "Velocitat de les crestes a partir de la longitud d’ona i el període",
+        "prompt": "En una boia fixa es mesuren la longitud d’ona $λ = 48 m$ i el període $T = 6.0 s$ d’una ona. A quina velocitat avancen les crestes?",
+        "hint": "Durant un període, cada cresta recorre una longitud d’ona.",
+        "explanation": "Divideix la longitud d’ona pel període: 48 m / 6.0 s = 8.0 m/s."
+      },
+      "181": {
+        "title": "Temperatura de la sala de màquines en kèlvins",
+        "prompt": "La temperatura de l’aire de la sala de màquines és $θ = 27 °C$. Quina temperatura absoluta cal fer servir a l’equació dels gasos ideals?",
+        "hint": "Les escales Celsius i Kelvin tenen la mateixa mida d’interval, però zeros diferents.",
+        "explanation": "L’aire es troba 27 K per sobre del zero de l’escala Celsius. T = T₀ + 27 K = 300.15 K, aproximadament 300 K."
+      },
+      "229": {
+        "title": "Força electroestàtica en triplicar la distància",
+        "prompt": "Es triplica la distància entre dues càrregues puntuals a l’aire ($r₂/r₁ = 3$). Quina fracció de la força electroestàtica inicial es manté?",
+        "hint": "La llei de Coulomb depèn de la distància de la mateixa manera que la llei de la gravitació de Newton.",
+        "explanation": "La força és proporcional a 1/r². En triplicar la distància, queda 1/3² = 1/9 de la força inicial."
+      },
+      "273": {
+        "title": "Longitud d’ona d’una emissora de ràdio marítima",
+        "prompt": "Una emissora de ràdio marítima emet un senyal de freqüència $f = 150 MHz$. Quina longitud d’ona té aproximadament a l’aire?",
+        "hint": "Un megahertz equival a un milió de cicles per segon.",
+        "explanation": "Les ones de ràdio es propaguen per l’aire gairebé a la velocitat de la llum. La longitud d’ona és λ ≈ c/f = 2.0 m."
+      }
+    },
+    "es-ES": {
+      "1": {
+        "title": "Flotabilidad de un buque de carga de acero",
+        "prompt": "¿Qué principio explica el empuje que mantiene a flote un buque de carga de acero?",
+        "choices": ["Principio de Bernoulli", "Ley de Pascal", "Principio de Arquímedes", "Ley de Hooke"],
+        "hint": "Piensa en el agua que desplaza el casco.",
+        "explanation": "El empuje equivale al peso del agua desplazada. Cuando el buque flota en reposo, esta fuerza equilibra el peso del buque."
+      },
+      "41": {
+        "title": "Velocidad de una lancha sobre el fondo con corriente transversal",
+        "prompt": "Una lancha navega hacia el norte a $v₁ = 4 m/s$ respecto al agua. La corriente fluye hacia el este a $v₂ = 3 m/s$. ¿Cuál es el módulo de la velocidad de la lancha sobre el fondo?",
+        "hint": "Los dos vectores velocidad forman los catetos de un triángulo rectángulo.",
+        "explanation": "Suma vectorialmente las velocidades hacia el norte y hacia el este. El módulo de la resultante es √(4² + 3²) = 5 m/s."
+      },
+      "97": {
+        "title": "Periodo de oscilación vertical de una boya",
+        "prompt": "Una boya completa $N = 12$ oscilaciones verticales en $Δt = 36 s$. ¿Cuál es el periodo del movimiento?",
+        "hint": "El periodo es el tiempo que dura un ciclo completo.",
+        "explanation": "Divide el tiempo transcurrido entre el número de ciclos: T = 36 / 12 = 3.0 s."
+      },
+      "131": {
+        "title": "Velocidad de las crestas a partir de la longitud de onda y el periodo",
+        "prompt": "En una boya fija se miden la longitud de onda $λ = 48 m$ y el periodo $T = 6.0 s$ de una onda. ¿A qué velocidad avanzan las crestas?",
+        "hint": "Durante un periodo, cada cresta recorre una longitud de onda.",
+        "explanation": "Divide la longitud de onda entre el periodo: 48 m / 6.0 s = 8.0 m/s."
+      },
+      "181": {
+        "title": "Temperatura de la sala de máquinas en kelvin",
+        "prompt": "La temperatura del aire de la sala de máquinas es $θ = 27 °C$. ¿Qué temperatura absoluta se debe usar en la ecuación de los gases ideales?",
+        "hint": "Las escalas Celsius y Kelvin tienen el mismo tamaño de intervalo, pero distintos ceros.",
+        "explanation": "El aire está 27 K por encima del cero de la escala Celsius. T = T₀ + 27 K = 300.15 K, aproximadamente 300 K."
+      },
+      "229": {
+        "title": "Fuerza electrostática al triplicar la distancia",
+        "prompt": "Se triplica la distancia entre dos cargas puntuales en el aire ($r₂/r₁ = 3$). ¿Qué fracción de la fuerza electrostática inicial se mantiene?",
+        "hint": "La ley de Coulomb depende de la distancia de la misma forma que la ley de gravitación de Newton.",
+        "explanation": "La fuerza es proporcional a 1/r². Al triplicar la distancia, queda 1/3² = 1/9 de la fuerza inicial."
+      },
+      "273": {
+        "title": "Longitud de onda de una emisora de radio marítima",
+        "prompt": "Una emisora de radio marítima emite una señal de frecuencia $f = 150 MHz$. ¿Cuál es su longitud de onda aproximada en el aire?",
+        "hint": "Un megahercio equivale a un millón de ciclos por segundo.",
+        "explanation": "Las ondas de radio se propagan por el aire casi a la velocidad de la luz. La longitud de onda es λ ≈ c/f = 2.0 m."
+      }
+    }
+  }
+  </script>
   <script>
     const {topics: topicNames, constants} = JSON.parse(document.getElementById("quiz-catalog").textContent);
     const bank = JSON.parse(document.getElementById("quiz-questions").textContent);
 
     // FNB-UPC Physics 280633. Mechanics is split into fluids and solid-body mechanics.
-    const topics = Object.entries(topicNames).map(([icon, name]) => ({icon, name, items: bank[icon]}));
+    const topics = Object.keys(topicNames);
 
     const roundSize = 20;
-    const questionPool = topics.flatMap(({name, icon, items}) =>
-      items.map(item => ({...item, topic: name, icon}))
+    const questionPool = topics.flatMap(icon =>
+      bank[icon].map(item => ({...item, icon}))
     );
 
     function drawQuestions(previous = []) {
@@ -5508,7 +5621,104 @@
 
     byId("count").textContent = questions.length;
     byId("progress").setAttribute("aria-valuemax", questions.length);
-    byId("reset-description").textContent = `This will clear your score and draw ${roundSize} random questions from the pool of ${questionPool.length}.`;
+
+    const labels = {
+      en: {
+        title: "Physics Quiz", course: "Marine Engineering", question: "Question", of: "of", score: "Score",
+        progress: "Quiz progress", values: "Numerical values", close: "Close numerical values",
+        columns: ["Constant", "Symbol", "Value"], show: "Show hint", hide: "Hide hint",
+        next: "Next question", results: "See results", yes: "Correct!", no: letter => `Not quite. ${letter} is correct.`,
+        complete: "Quiz complete", total: (n, count) => `${n} of ${count} correct`, review: "Review missed questions",
+        answer: "Correct answer", again: "Try again", keyAnswer: "Answer", keyNext: "Next", language: "Language",
+        restart: "Restart quiz", reset: "Restart quiz?", cancel: "Cancel", confirm: "Restart",
+        warning: (n, pool) => `This will clear your score and draw ${n} random questions from the pool of ${pool}.`,
+        use: "Use the ", and: " and the ", separator: ", the ", topics: topicNames, constants: {}
+      },
+      ca: {
+        fallback: "Aquesta pregunta només està disponible en anglès.",
+        title: "Qüestionari de física", course: "Enginyeria Marina", question: "Pregunta", of: "de", score: "Punts",
+        progress: "Progrés del qüestionari", values: "Valors numèrics", close: "Tanca els valors numèrics",
+        columns: ["Constant", "Símbol", "Valor"], show: "Mostra la pista", hide: "Amaga la pista",
+        next: "Següent", results: "Resultats", yes: "Correcte!", no: letter => `La resposta correcta és la ${letter}.`,
+        complete: "Qüestionari acabat", total: (n, count) => `${n} encerts de ${count}`, review: "Repassa les preguntes fallades",
+        answer: "Resposta correcta", again: "Torna-ho a provar", keyAnswer: "Respon", keyNext: "Següent", language: "Idioma",
+        restart: "Reinicia", reset: "Vols reiniciar el qüestionari?", cancel: "Cancel·la", confirm: "Reinicia",
+        warning: (n, pool) => `S’esborrarà la puntuació i es triaran ${n} preguntes a l’atzar d’un total de ${pool}.`,
+        use: "Dades: ", and: " i ", separator: ", ",
+        topics: {water:"Mecànica de fluids", motion:"Mecànica", oscillation:"Oscil·lacions", sound:"Ones i so",
+          heat:"Termodinàmica", electricity:"Electricitat i magnetisme", light:"Llum i òptica"},
+        constants: {
+          g:"acceleració de la gravetat", "P₀":"pressió al nivell del mar", ρ:"densitat de l’aigua dolça",
+          ρₛ:"densitat de l’aigua de mar", vₛ:"velocitat del so a l’aigua de mar", vₐ:"velocitat del so a l’aire",
+          c:"velocitat de la llum", nₛ:"índex de refracció de l’aigua de mar", cₚ:"calor específica de l’aigua",
+          Lᵥ:"calor latent de vaporització de l’aigua", "T₀":"diferència entre els zeros de les escales Celsius i Kelvin",
+          R:"constant dels gasos ideals", e:"càrrega elemental", h:"constant de Planck"
+        }
+      },
+      "es-ES": {
+        fallback: "Esta pregunta solo está disponible en inglés.",
+        title: "Cuestionario de física", course: "Ingeniería Marina", question: "Pregunta", of: "de", score: "Puntos",
+        progress: "Progreso del cuestionario", values: "Valores numéricos", close: "Cerrar los valores numéricos",
+        columns: ["Constante", "Símbolo", "Valor"], show: "Mostrar pista", hide: "Ocultar pista",
+        next: "Siguiente", results: "Resultados", yes: "¡Correcto!", no: letter => `La respuesta correcta es la ${letter}.`,
+        complete: "Cuestionario terminado", total: (n, count) => `${n} aciertos de ${count}`, review: "Repasa las preguntas falladas",
+        answer: "Respuesta correcta", again: "Volver a intentarlo", keyAnswer: "Responder", keyNext: "Siguiente", language: "Idioma",
+        restart: "Reiniciar", reset: "¿Reiniciar el cuestionario?", cancel: "Cancelar", confirm: "Reiniciar",
+        warning: (n, pool) => `Se borrará la puntuación y se elegirán ${n} preguntas al azar de un total de ${pool}.`,
+        use: "Datos: ", and: " y ", separator: ", ",
+        topics: {water:"Mecánica de fluidos", motion:"Mecánica", oscillation:"Oscilaciones", sound:"Ondas y sonido",
+          heat:"Termodinámica", electricity:"Electricidad y magnetismo", light:"Luz y óptica"},
+        constants: {
+          g:"aceleración de la gravedad", "P₀":"presión al nivel del mar", ρ:"densidad del agua dulce",
+          ρₛ:"densidad del agua de mar", vₛ:"velocidad del sonido en el agua de mar", vₐ:"velocidad del sonido en el aire",
+          c:"velocidad de la luz", nₛ:"índice de refracción del agua de mar", cₚ:"calor específico del agua",
+          Lᵥ:"calor latente de vaporización del agua", "T₀":"diferencia entre los ceros de las escalas Celsius y Kelvin",
+          R:"constante de los gases ideales", e:"carga elemental", h:"constante de Planck"
+        }
+      }
+    };
+    const translations = JSON.parse(byId("quiz-translations").textContent);
+    let language = "en";
+    let ui = labels.en;
+
+    // Translate only the view. Keep identity, answer keys and scoring in the original bank.
+    function localized(item) {
+      const copy = translations[language]?.[item.id];
+      if (!copy?.title || !copy.prompt || !copy.explanation || (item.hint && !copy.hint)) {
+        return {...item, lang: "en"};
+      }
+      return {
+        ...item, lang: language, title: copy.title, prompt: copy.prompt,
+        choices: copy.choices ?? item.choices, hint: copy.hint, explanation: copy.explanation,
+        figure: item.figure && {...item.figure, alt: copy.alt ?? item.figure.alt, caption: copy.caption ?? item.figure.caption},
+        extraConstants: item.extraConstants?.map((extra, i) => ({...extra, name: copy.names?.[i] ?? extra.name}))
+      };
+    }
+
+    function setLanguage(code) {
+      language = code;
+      ui = labels[code];
+      document.documentElement.lang = code;
+      document.title = `${ui.title} · ${ui.course} · FNB-UPC`;
+      for (const element of document.querySelectorAll("[data-label]")) {
+        element.textContent = ui[element.dataset.label];
+      }
+      byId("languages").setAttribute("aria-label", ui.language);
+      for (const button of byId("languages").children) {
+        button.setAttribute("aria-pressed", button.lang === code);
+      }
+      byId("progress").setAttribute("aria-label", ui.progress);
+      byId("values").querySelector("button").setAttribute("aria-label", ui.close);
+      byId("values").querySelectorAll("thead th").forEach((th, i) => th.textContent = ui.columns[i]);
+      byId("reset-description").textContent = ui.warning(roundSize, questionPool.length);
+      if (quiz.hidden) showResults();
+      else showQuestion(!byId("clue").hidden);
+    }
+
+    for (const button of byId("languages").children) {
+      button.addEventListener("click", () => setLanguage(button.lang));
+    }
+
 
     // The editor pre-renders math so the quiz needs neither a network nor a TeX runtime.
     function showText(element, content) {
@@ -5561,7 +5771,7 @@
     }
 
     function showValues() {
-      const item = questions[current];
+      const item = localized(questions[current]);
       const usedSymbols = new Set(questions.flatMap(item => item.use ?? []));
       const body = byId("constants");
       body.replaceChildren();
@@ -5577,7 +5787,7 @@
       }
       for (const extra of item.extraConstants ?? []) addValue(extra, true);
       for (const [symbol, constant] of Object.entries(constants)) {
-        if (usedSymbols.has(symbol)) addValue({symbol, ...constant}, item.use?.includes(symbol));
+        if (usedSymbols.has(symbol)) addValue({symbol, value: constant.value, name: ui.constants[symbol] ?? constant.name}, item.use?.includes(symbol));
       }
       values.showModal();
     }
@@ -5585,30 +5795,36 @@
     function toggleHint(show) {
       byId("clue").hidden = !show;
       hint.setAttribute("aria-expanded", show);
-      hint.querySelector("span").textContent = show ? "Hide hint" : "Show hint";
+      hint.querySelector("span").textContent = show ? ui.hide : ui.show;
     }
 
     function showPrompt(container, item) {
-      showAnnotatedText(container.querySelector(".prompt"), item.prompt);
+      const prompt = container.querySelector(".prompt");
+      prompt.lang = container.querySelector("figure").lang = item.lang;
+      showAnnotatedText(prompt, item.prompt);
       const use = container.querySelector(".use");
       use.replaceChildren();
-      const needed = (item.use ?? []).map(symbol => ({symbol, name: constants[symbol].name}));
+      const needed = (item.use ?? []).map(symbol => ({symbol, name: ui.constants[symbol] ?? constants[symbol].name}));
       needed.push(...item.extraConstants ?? []);
       needed.forEach(({symbol, name}, i) => {
-        use.append(i === 0 ? "Use the " : i === needed.length - 1 ? " and the " : ", the ",
+        use.append(i === 0 ? ui.use : i === needed.length - 1 ? ui.and : ui.separator,
           name, "\u00a0", notation(symbol));
       });
       if (needed.length) use.append(".");
       showFigure(container.querySelector("figure"), item.figure);
     }
 
-    function showQuestion() {
-      const item = questions[current];
+    function showQuestion(hintOpen = false) {
+      const item = localized(questions[current]);
+      const note = byId("language-note");
+      note.hidden = item.lang === language;
+      note.textContent = note.hidden ? "" : ui.fallback;
+      byId("question").lang = options.lang = byId("clue").lang = byId("explanation").lang = item.lang;
       delete quiz.dataset.outcome;
       byId("number").textContent = current + 1;
       byId("progress").setAttribute("aria-valuenow", current + 1);
       byId("bar").style.width = `${100 * (current + 1) / questions.length}%`;
-      byId("topic").textContent = item.topic;
+      byId("topic").textContent = ui.topics[item.icon];
       byId("topic-icon").setAttribute("href", "#" + item.icon);
       byId("question").textContent = item.title;
       showPrompt(quiz, item);
@@ -5616,9 +5832,9 @@
       byId("verdict").textContent = "";
       byId("explanation").textContent = "";
       hint.hidden = !item.hint;
-      toggleHint(false);
+      toggleHint(hintOpen);
       next.disabled = true;
-      next.querySelector("span").textContent = current === questions.length - 1 ? "See results" : "Next question";
+      next.querySelector("span").textContent = current === questions.length - 1 ? ui.results : ui.next;
       options.replaceChildren(...item.choices.map((text, i) => {
         const button = byId("option").content.firstElementChild.cloneNode(true);
         button.querySelector(".letter").textContent = letters[i];
@@ -5627,15 +5843,22 @@
         button.addEventListener("click", () => answer(i));
         return button;
       }));
+      if (results[current]) showAnswer(item, results[current]);
     }
 
     function answer(choice) {
       if (results.length !== current) return;
-      const item = questions[current];
-      const correct = choice === item.correct;
-      results.push(correct);
+      const item = localized(questions[current]);
+      const result = {choice, correct: choice === item.correct};
+      results.push(result);
+      byId("score").textContent = results.filter(r => r.correct).length;
+      showAnswer(item, result);
+      next.focus({preventScroll: true});
+      next.scrollIntoView({block: "nearest"});
+    }
+
+    function showAnswer(item, {choice, correct}) {
       quiz.dataset.outcome = correct ? "correct" : "wrong";
-      byId("score").textContent = results.filter(Boolean).length;
       for (const [i, button] of Array.from(options.children).entries()) {
         button.disabled = true;
         if (i === item.correct || i === choice) {
@@ -5646,43 +5869,53 @@
       }
       toggleHint(false);
       hint.hidden = true;
-      byId("verdict").textContent = correct ? "Correct!" : `Not quite. ${letters[item.correct]} is correct.`;
+      byId("verdict").textContent = correct ? ui.yes : ui.no(letters[item.correct]);
       showText(byId("explanation"), item.explanation);
       next.disabled = false;
-      next.focus({preventScroll: true});
-      next.scrollIntoView({block: "nearest"});
     }
 
     function finish() {
       quiz.hidden = true;
-      byId("tools").hidden = true;
+      byId("restart").hidden = document.querySelector(".keys").hidden = true;
       byId("summary").hidden = false;
-      byId("final-score").textContent = `${results.filter(Boolean).length} of ${questions.length} correct`;
+      showResults();
+      byId("complete").focus();
+    }
+
+    function showResults() {
+      byId("final-score").textContent = ui.total(results.filter(r => r.correct).length, questions.length);
       const breakdown = byId("breakdown");
       breakdown.replaceChildren();
-      for (const {name} of topics) {
-        const answers = results.filter((_, i) => questions[i].topic === name);
+      for (const icon of topics) {
+        const answers = results.filter((_, i) => questions[i].icon === icon);
         if (!answers.length) continue;
         const row = document.createElement("div");
         row.className = "topic-row";
         const value = document.createElement("b");
-        value.textContent = `${answers.filter(Boolean).length} / ${answers.length}`;
-        row.append(name, value);
+        value.textContent = `${answers.filter(r => r.correct).length} / ${answers.length}`;
+        row.append(ui.topics[icon], value);
         breakdown.append(row);
       }
       const missed = byId("missed");
-      results.forEach((correct, i) => {
+      const expanded = Array.from(missed.children, entry => entry.open);
+      missed.replaceChildren();
+      results.forEach(({correct}, i) => {
         if (correct) return;
-        const item = questions[i];
+        const item = localized(questions[i]);
         const entry = byId("review-item").content.firstElementChild.cloneNode(true);
-        entry.querySelector("summary").textContent = `Question ${i + 1}: ${item.title}`;
+        entry.open = expanded[missed.childElementCount] ?? false;
+        entry.querySelector("strong").textContent = ui.answer + ":";
+        entry.querySelector(".answer").lang = entry.querySelector(".explanation").lang = item.lang;
+        const title = document.createElement("span");
+        title.lang = item.lang;
+        title.textContent = item.title;
+        entry.querySelector("summary").append(`${ui.question} ${i + 1}: `, title);
         showPrompt(entry, item);
         showText(entry.querySelector(".answer"), item.choices[item.correct]);
         showText(entry.querySelector(".explanation"), item.explanation);
         missed.append(entry);
       });
       byId("review").hidden = !missed.childElementCount;
-      byId("complete").focus();
     }
 
     function restart() {
@@ -5692,7 +5925,7 @@
       byId("missed").replaceChildren();
       byId("score").textContent = "0";
       byId("summary").hidden = true;
-      byId("tools").hidden = false;
+      byId("restart").hidden = document.querySelector(".keys").hidden = false;
       quiz.hidden = false;
       showQuestion();
       byId("question").focus({preventScroll: true});
@@ -5726,7 +5959,7 @@
       if (index !== -1) options.children[index].click();
       if (event.key === "Enter" && document.activeElement === document.body) next.click();
     });
-    showQuestion();
+    setLanguage("en");
   </script>
 </body>
 </html>
