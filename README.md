@@ -22,8 +22,9 @@ packages only `index.html` with `contents: read`. The deployment job uses
 ## Languages
 
 Use EN, CA or SP in the footer during a round or on the results screen.
-The selection lasts until the page reloads. Questions without a translation
-stay in English, with a notice in the selected language.
+All 307 questions are available in English, Catalan and Spanish (Spain).
+The selection lasts until the page reloads. Newly authored questions without
+a translation stay in English, with a notice in the selected language.
 
 The inline `quiz-translations` block maps `ca` and `es-ES` to question IDs.
 Provide `title`, `prompt`, `hint` and `explanation`. Supply `choices` in the
@@ -32,6 +33,10 @@ keys, figures and constants in the English bank. For illustrated questions,
 add localized `alt` and, where needed, `caption`. Use `names` for extra
 constant names in their original order. Check translations when editing
 the source question.
+
+Run `node --test tests/translations.test.mjs` to check coverage and compare
+numbers and formulas with the English bank. The browser test
+`translations.browser.js` plays the full bank in all three languages.
 
 Run each script in `tests/*.browser.js` in the browser console on a freshly
 opened quiz. The scripts play test rounds and replace the current progress.
