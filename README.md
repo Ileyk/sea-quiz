@@ -6,8 +6,9 @@ the **Numerical values** panel lists the constants needed for the round.
 
 ## Quiz layout and scoring
 
-The header uses a dark blue gradient in both light and dark modes. During a
-round, the question counter and progress bar show how far you’ve progressed.
+In both light and dark modes, the header fades from dark blue on the left
+to dark golden yellow on the right. The question counter and progress bar
+show how far you’ve progressed through the round.
 You still get feedback after each answer. Your score appears at the end of
 the round, alongside a breakdown by topic and a review of missed questions.
 
