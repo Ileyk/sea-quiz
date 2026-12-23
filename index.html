@@ -25,24 +25,12 @@
       --hover: #f2f8ff;
       --inactive: #e4eefa;
       --inactive-ink: #607fa2;
-      --badge: #fff5d9;
-      --badge-ink: #79500c;
       --good: #087748;
       --good-fill: #129960;
       --good-bg: #e4f9ee;
       --bad: #bc293c;
       --bad-fill: #de394e;
       --bad-bg: #ffebed;
-      --sky: linear-gradient(105deg, #e6f6ff 8%, transparent 75%),
-             linear-gradient(#a6dcff, #e4f6ff 72%);
-      --sky-text: #385879;
-      --cloud: #fff;
-      --far: #a8d7eb;
-      --near: #6faaca;
-      --sea: #47bcdf;
-      --swell: #128fc9;
-      --wave: #0b70b6;
-      --foam: #b3f5ff;
       --shade: 0 18px 54px -15px #234d7833, 0 3px 10px #234d780a, 0 0 0 1px #214e780a;
     }
 
@@ -65,31 +53,14 @@
         --hover: #1d3b5c;
         --inactive: #233e60;
         --inactive-ink: #a4bedf;
-        --badge: #3c3423;
-        --badge-ink: #ffdb83;
         --good: #66e6ae;
         --good-fill: #168e5b;
         --good-bg: #113d35;
         --bad: #ff96a2;
         --bad-fill: #d43d51;
         --bad-bg: #482535;
-        --sky: linear-gradient(105deg, #112945 8%, transparent 77%),
-               linear-gradient(#10264a, #426b9b 75%);
-        --sky-text: #c6def2;
-        --cloud: #6686ab;
-        --far: #345782;
-        --near: #203f68;
-        --sea: #217ca5;
-        --swell: #145984;
-        --wave: #124067;
-        --foam: #7ec6e1;
         --shade: 0 20px 55px -15px #0008, 0 0 0 1px #8ac1f91f;
       }
-
-      .sun { fill: #ffeaba; }
-      .birds { stroke: #cde4ff; }
-      .clouds { opacity: .35; }
-      .ship { filter: brightness(.9); }
     }
 
     * { box-sizing: border-box; }
@@ -164,34 +135,30 @@
     }
 
     .banner {
-      position: relative;
-      isolation: isolate;
-      min-height: 186px;
-      background: var(--sky);
-      padding: 24px var(--pad) 0;
+      background: radial-gradient(circle at 100% -80px, #c0832c 56px, #0d2341 86%);
+      padding: 26px var(--pad);
     }
-    .scene { position: absolute; bottom: 0; left: 0; z-index: -1; width: 100%; }
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--blue);
+      color: #d3eaff;
       font-size: 13px;
       font-weight: 750;
       letter-spacing: .095em;
     }
     .brand .icon { width: 21px; height: 21px; stroke-width: 2.2; }
     h1 {
+      color: #fff;
       font-size: clamp(30px, 6.1vw, 40px);
       font-weight: 770;
       letter-spacing: -.045em;
       line-height: 1.12;
-      margin: 7px 0 5px;
+      margin-top: 7px;
     }
-    .subtitle { color: var(--sky-text); font-weight: 500; }
 
     .content { padding: 23px var(--pad) 28px; }
-    .stats, .controls, footer, .topic-row, .question-tools {
+    .controls, footer, .topic-row, .question-tools {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -199,21 +166,6 @@
     }
     .stats { color: var(--ink); font-weight: 650; font-size: 16px; }
     .total { color: var(--muted); font-weight: 500; }
-    .score {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      border-radius: 20px;
-      padding: 5px 12px;
-      background: var(--badge);
-      color: var(--badge-ink);
-      font-size: 14px;
-      line-height: 20px;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-    }
-    .score b { font-weight: 750; }
-    .trophy { width: 19px; height: 19px; }
     .track {
       height: 8px;
       border-radius: 8px;
@@ -460,7 +412,6 @@
       .option.correct { animation: pop .36s ease-out; }
       .option.wrong { animation: shake .42s ease-in-out; }
       .mark { animation: appear .32s cubic-bezier(.18, .75, .38, 1.6); }
-      [data-outcome="correct"] .score { animation: bounce .44s ease-out; }
       [data-outcome] #feedback, #clue:not([hidden]) { animation: rise .24s ease-out; }
     }
     @keyframes shake {
@@ -472,7 +423,6 @@
     @keyframes pop {
       40% { transform: scale(1.015); box-shadow: 0 0 0 4px var(--good-bg); }
     }
-    @keyframes bounce { 40% { transform: translateY(-2px) scale(1.09); } }
     @keyframes appear { from { transform: scale(.2); opacity: 0; } }
     @keyframes rise { from { transform: translateY(5px); opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
@@ -488,12 +438,10 @@
     }
     @media (max-width: 570px) {
       .card { --pad: 22px; border-radius: 20px; }
-      .banner { min-height: 164px; padding-top: 18px; }
+      .banner { padding-block: 20px; }
       .brand { font-size: 12px; gap: 6px; }
       .brand .icon { width: 18px; height: 18px; }
-      .subtitle { font-size: 14px; }
       .stats { font-size: 15px; }
-      .score { font-size: 13px; padding: 4px 10px; }
       h2 { font-size: 20px; }
       #prompt { font-size: 16px; }
       .option { font-size: 15px; gap: 11px; padding-inline: 11px; }
@@ -506,9 +454,7 @@
     @media (max-width: 480px) {
       body { padding: 12px; }
       .card { --pad: 18px; }
-      .banner { padding-top: 16px; min-height: 158px; }
-      h1 { margin-block: 5px; }
-      .subtitle { font-size: 13px; }
+      h1 { margin-top: 5px; }
       .topic { gap: 5px; font-size: 11px; letter-spacing: .06em; }
       #open-values { font-size: 13px; padding: 0 8px; gap: 5px; }
       #values form { padding: 8px 6px 8px 12px; }
@@ -573,115 +519,13 @@
   <main>
     <article class="card">
       <header class="banner">
-        <svg class="scene" viewBox="0 0 640 184" aria-hidden="true">
-          <defs>
-            <linearGradient id="sunlight" x2="0" y2="1">
-              <stop stop-color="#ffcd59"/>
-              <stop offset="1" stop-color="#ffe194"/>
-            </linearGradient>
-            <g id="box">
-              <rect width="36" height="15" rx="1" fill="currentColor"/>
-              <path d="M4 2v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12m4-12v12" stroke="#0b2645" stroke-opacity=".2" stroke-width="1.8"/>
-              <path d="M1 1h34" stroke="white" opacity=".35"/>
-              <path d="M0 14.5h36" stroke="#071d3d" opacity=".4"/>
-            </g>
-            <path id="gull" d="M0 0q5-1 8 4 1-5 8-7" fill="none" stroke-linecap="round"/>
-          </defs>
-
-          <circle class="sun" cx="524" cy="61" r="33" fill="url(#sunlight)"/>
-          <g class="clouds" fill="var(--cloud)" opacity=".82">
-            <path d="M267 53q5-9 19-8 9-14 24-6 10-25 30-9 6 5 6 12 15-4 22 6l14 5Z"/>
-            <path d="M550 32q7-7 18-6 7-16 22-12 9 2 13 11 11-4 21 7Z"/>
-            <path d="M454 73q5-5 16-6 5-10 17-8 7-13 21-6 6 3 8 10 15-2 26 10Z" opacity=".65"/>
-            <path d="M217 22h46l-9-3h-27zm55 40h33v-2h-30zm284-21h27l-5 2h-22z"/>
-          </g>
-          <g class="birds" stroke="#29567b" stroke-width="1.9">
-            <use href="#gull" transform="translate(410 32) rotate(8)"/>
-            <use href="#gull" transform="translate(436 19) scale(.76)"/>
-            <use href="#gull" transform="translate(447 40) scale(.6)"/>
-          </g>
-          <path fill="var(--far)" d="M0 129 36 126 65 130 136 128 184 131 220 127 248 128 273 118 289 116 321 89l45 25 115-6 65 1 24-11 19-2 18-14 9-2 24-11v75H0Z"/>
-          <path fill="var(--near)" d="M0 133h160l30-4 27 2 36-6 17 1 30-9 71-9 155 10 39-11 12 1 32-9 31-15v58H0Z"/>
-          <g>
-            <path fill="#314f68" d="M574 131l11-7 8 1 9-7 14 2 8-4 16 4v14Z"/>
-            <path fill="#f7fbff" d="M605 120l3-29h7l3 29zm14-9h14v9h-14z"/>
-            <path fill="#f26645" d="M607 99h9l.7 7h-10.4zM606 90h11v3h-11zm-1-6 6.5-5 6.5 5zm12 28 5-5h9l5 5z"/>
-            <path fill="#244a6a" d="M604 89h15v2h-15zm5 24h4v7h-4zm-2-29h9v5h-9z"/>
-            <path fill="#ffde7a" d="M609 85h5v4h-5z"/>
-          </g>
-          <path fill="var(--sea)" d="M0 134q88 2 189-1t193 0l258-3v54H0Z"/>
-          <path fill="var(--swell)" d="M0 144q46 4 97-2t99 1 99 0 81-2 166 1 98-1v43H0Z"/>
-          <path fill="var(--foam)" d="M0 141q24 2 49-1-19 5-49 4zm61 4q59-11 107-5-48-3-107 5zm134-7h43l-27 2zm407-1 38-2v3z"/>
-          <path fill="var(--wave)" d="M238 156q67-12 150-9t186 1l-28 14-245 5z"/>
-
-          <g class="ship">
-            <g stroke="#18354e" stroke-width="1.6" fill="none">
-              <path d="M350 70V30m-9 11h18m-15 10h15m10 13V44m-6 6h12m-49 47V67m-5 5h10"/>
-              <path d="M352 39 337 64m16-13 11 13m211 42V76m-4 6h9m-5 2 12 13" stroke-width=".9"/>
-            </g>
-            <path d="M349 31q-7 3-16-1l3 5-4 3 17 1z" fill="#f36342"/>
-            <path fill="#193753" d="M309 76h16l3 32h-15z"/>
-            <path fill="#f66a3e" d="M310 81h16l1 10h-16z"/>
-            <path d="M329 106V79h8V66h39v15h7v29Z" fill="#f5faff"/>
-            <path d="M367 67h9v14h7v27h-16Z" fill="#bed7e7"/>
-            <path d="M330 61h51l-2 11h-46Z" fill="#fff"/>
-            <path d="M329 60h54v3h-54zm5 13h45v2h-45z" fill="#1a4261"/>
-            <path stroke="#1d5577" stroke-width="5" stroke-dasharray="6 2" d="M334 66.5h44"/>
-            <path stroke="#295779" stroke-width="3" stroke-dasharray="4 4" d="M337 82h28m-28 8h28m-28 8h28m6-9h8m-8 8h8"/>
-            <path stroke="#537ea0" d="M327 86h40m-40 8h40m-40 8h40"/>
-            <g transform="translate(383 65) skewY(-2)">
-              <use href="#box" x="37" y="0" color="#f55e3e"/>
-              <use href="#box" x="74" y="0" color="#ffaf32"/>
-              <use href="#box" x="111" y="0" color="#0c94ac"/>
-              <use href="#box" y="15.5" color="#129cae"/>
-              <use href="#box" x="37" y="15.5" color="#ffb233"/>
-              <use href="#box" x="74" y="15.5" color="#e5492d"/>
-              <use href="#box" x="111" y="15.5" color="#2068a5"/>
-              <use href="#box" x="148" y="15.5" color="#f2663e"/>
-              <use href="#box" y="31" color="#f3703a"/>
-              <use href="#box" x="37" y="31" color="#1465a1"/>
-              <use href="#box" x="74" y="31" color="#1597a3"/>
-              <use href="#box" x="111" y="31" color="#ffac34"/>
-              <use href="#box" x="148" y="31" color="#2179b5"/>
-            </g>
-            <path fill="#132f50" d="m294 104 76 4q95 2 166-7l11-6 46-5-22 46-14 16H320l-17-18Z"/>
-            <path fill="#1b466e" d="M294 104q127 10 239-2l-21 30q-127 7-208-1Z"/>
-            <path fill="#0e2849" d="m547 95 46-5-22 46-44 4 23-24z"/>
-            <path d="m304 133 80 4q116 3 190-9l-4 10-13 14H320Z" fill="#ee5637"/>
-            <path d="m570 137-13 15h-38l8-18 47-6z" fill="#c43e2b"/>
-            <path d="M294 104q136 10 242-3l11-6 46-5" fill="none" stroke="#f2fbff" stroke-width="2"/>
-            <path d="M323 116h46m151-3h11m-14 4h8" stroke="#9fc9df" stroke-width="2"/>
-            <path d="M320 122h27" stroke="#abccdb" stroke-dasharray="3 5" stroke-width="2.5"/>
-            <circle cx="567" cy="103" r="3.2" fill="#061e36" stroke="#60809c"/>
-            <use href="#anchor" transform="translate(556 108) scale(.56)" stroke="#b4ccde" stroke-width="2.4" fill="none"/>
-          </g>
-
-          <path fill="#ecfcff" d="M204 155q34-5 58-4l-14-3 36-1-10-3 29 2-9-5 19 4 6 4 34 1 30 4zm267 0 54-5 19-5-2 3 16-6-5 6 14-8 5 1 11-5-7 8 18-3-7 5 23 2-53 10z"/>
-          <path fill="var(--swell)" d="M159 161q66-15 143-9t119 0 101 2q36-8 56-5l-6 3 68-6v38H159Z"/>
-          <path fill="var(--wave)" d="M0 160q41 8 102 1t111 2 111-1q60 10 122-2t104 0q36 2 90-6v30H0Z"/>
-          <path d="M0 155q24 5 61 2t66-3m28 13q25-5 64-2m20-6h22m28-2 31 2m36 7q32 4 54-1m-2-7h37m19 9q28-8 55-6m24-6 26 1m22 10 49-6" stroke="var(--foam)" stroke-width="2" stroke-linecap="round" fill="none"/>
-          <path d="M0 178q52-13 118-5t132-1q61-6 122 4t118-2 103-2l47-3v15H0Z" fill="var(--swell)"/>
-          <path d="M57 169h31m14 1h13m125 9q41-7 83-4m104 3h21m66-8h29m54 6h26" stroke="var(--sea)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-        </svg>
         <p class="brand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#anchor"/></svg>FNB-UPC</p>
         <h1>Physics Quiz</h1>
-        <p class="subtitle">Marine Engineering</p>
       </header>
 
       <noscript><p class="content">Enable JavaScript in your browser to take the quiz offline.</p></noscript>
       <section class="content" id="quiz" aria-labelledby="question">
-        <div class="stats">
-          <p>Question <span id="number"></span> <span class="total">of <span id="count"></span></span></p>
-          <div class="score">
-            <svg class="trophy" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 5H2q0 7 7 7m8-7h5q0 7-7 7M12 14v6m-5 1h10" stroke="#d88b0c" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-              <path d="M5 2h14q0 13-7 13T5 2" fill="#f8ab17"/>
-              <path d="M6 3h6v11Q6 13 6 3" fill="#ffca41"/>
-              <path d="M9 20v-2h6v2z" fill="#ffb51b"/>
-            </svg>
-            <span>Score: <b id="score">0</b></span>
-          </div>
-        </div>
+        <p class="stats">Question <span id="number"></span> <span class="total">of <span id="count"></span></span></p>
         <div class="track" id="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0">
           <div class="bar" id="bar"></div>
         </div>
@@ -5635,7 +5479,6 @@
       const correct = choice === item.correct;
       results.push(correct);
       quiz.dataset.outcome = correct ? "correct" : "wrong";
-      byId("score").textContent = results.filter(Boolean).length;
       for (const [i, button] of Array.from(options.children).entries()) {
         button.disabled = true;
         if (i === item.correct || i === choice) {
@@ -5690,7 +5533,6 @@
       current = 0;
       results.length = 0;
       byId("missed").replaceChildren();
-      byId("score").textContent = "0";
       byId("summary").hidden = true;
       byId("tools").hidden = false;
       quiz.hidden = false;
