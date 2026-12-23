@@ -4,6 +4,13 @@ First-year Marine Engineering students can practice physics in randomized
 20-question rounds. Each question includes a hint and an explanation, and
 the **Numerical values** panel lists the constants needed for the round.
 
+## Quiz layout and scoring
+
+The header uses a dark blue gradient in both light and dark modes. During a
+round, the question counter and progress bar show how far you’ve progressed.
+You still get feedback after each answer. Your score appears at the end of
+the round, alongside a breakdown by topic and a review of missed questions.
+
 ## Run locally
 
 Download `index.html` or clone this repository, then open `index.html` in a

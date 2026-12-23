@@ -5,6 +5,7 @@
   }
 
   function play(misses) {
+    check(!byId("quiz").querySelector(".score, #score"), "Unexpected live score");
     const expected = [];
     questions.forEach((item, i) => {
       const miss = misses.includes(i + 1);
