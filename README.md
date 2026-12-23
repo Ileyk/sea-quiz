@@ -1,7 +1,9 @@
 # FNB-UPC Marine Engineering Physics Quiz
 
 First-year Marine Engineering students can practice physics in randomized
-20-question rounds. Each question includes a hint and an explanation, and
+20-question rounds. Each new round shuffles the four answers for every
+question. Switching languages preserves their order. Each question includes
+a hint and an explanation, and
 the **Numerical values** panel lists the constants needed for the round.
 
 ## Quiz layout and scoring

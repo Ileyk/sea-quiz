@@ -46,6 +46,6 @@
   }
   select("ca");
   byId("again").click();
-  check(!results.length && current === 0 && language === "ca" && !questions.includes(first), "Restart failed");
+  check(!results.length && current === 0 && language === "ca" && !questions.some(q => q.id === first.id), "Restart failed");
   return "Language checks passed";
 })();
