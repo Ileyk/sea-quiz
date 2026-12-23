@@ -12,7 +12,7 @@
   const first = questionPool.find(q => q.id === 1);
   const rest = questionPool.filter(q => q !== first).slice(0, roundSize - 1);
   questions = [first, ...rest];
-  showQuestion();
+  byId("start").click();
   hint.click();
   select("ca");
   check(!byId("clue").hidden && byId("clue").textContent === translations.ca[1].hint, "Hint changed state");
@@ -42,7 +42,7 @@
     check(entry.querySelector(".prompt").textContent === expected.prompt, "Review prompt");
     check(entry.querySelector(".answer").textContent === expected.choices[first.correct], "Review answer");
     check(entry.querySelector(".explanation").textContent === expected.explanation, "Review explanation");
-    check(byId("final-score").textContent.includes("19"), "Score changed");
+    check(byId("counts").textContent.includes("19"), "Score changed");
   }
   select("ca");
   byId("again").click();

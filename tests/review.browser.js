@@ -26,14 +26,14 @@
   const illustrated = questionPool.find(q => q.figure && q.choices[q.correct].html);
   questions = questionPool.filter(q => !q.figure).slice(0, 19);
   questions.splice(2, 0, illustrated);
-  showQuestion();
+  byId("start").click();
 
   const expected = play([3, 8]);
   const entries = byId("missed").children;
   check(!byId("review").hidden && entries.length === 2, "Expected two missed questions");
   const scores = () => [byId("final-score").textContent, byId("breakdown").textContent];
   const before = scores();
-  check(before[0] === "18 of 20 correct", "Unexpected score");
+  check(before[0] === "Score: 17 / 20", "Unexpected score");
   for (const [i, entry] of Array.from(entries).entries()) {
     const heading = entry.querySelector("summary");
     check(!entry.open && heading.textContent === expected[i].title, "Wrong question or order");
@@ -49,8 +49,9 @@
   check(scores().every((value, i) => value === before[i]), "Review changed the scores");
 
   byId("again").click();
+  byId("start").click();
   play([]);
-  check(byId("final-score").textContent === "20 of 20 correct", "Round did not reset");
+  check(byId("final-score").textContent === "Score: 20 / 20", "Round did not reset");
   check(byId("review").hidden && !entries.length, "Perfect round retained a review");
   return "Review checks passed";
 })();

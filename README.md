@@ -14,6 +14,14 @@ The question counter and progress bar show your progress through the round.
 You still get feedback after each answer. Your score appears at the end of
 the round, alongside a breakdown by topic and a review of missed questions.
 
+## Scoring
+
+Each round starts with the scoring rules. A correct answer earns 1 point,
+an incorrect answer costs 0.5 points, and **Skip** leaves the question
+unanswered for 0 points. Skipping the last question ends the round.
+The results show the total score (which can be negative), answer counts,
+and correct answers with explanations for incorrect and skipped questions.
+
 ## Run locally
 
 Download `index.html` or clone this repository, then open `index.html` in a
@@ -31,7 +39,7 @@ packages only `index.html` with `contents: read`. The deployment job uses
 
 ## Languages
 
-Use EN, CA or SP in the footer during a round or on the results screen.
+Use EN, CA or SP in the footer on the start page, during a round or on the results screen.
 All 307 questions are available in English, Catalan and Spanish (Spain).
 The selection lasts until the page reloads. Newly authored questions without
 a translation stay in English, with a notice in the selected language.
