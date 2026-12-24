@@ -24,8 +24,9 @@ and correct answers with explanations for incorrect and skipped questions.
 
 ## Keyboard shortcuts
 
-During a round, press **A**, **B**, **C** or **D** to select the matching
-answer. After answering, press **Enter** to advance to the next question
+Press **A** for the first answer, **B** for the second, **C** for the third
+and **D** for the fourth, counting from the top. After answering, press
+**Enter** to advance to the next question
 or view the results after the last question.
 
 ## Run locally
