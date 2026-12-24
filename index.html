@@ -266,22 +266,8 @@
       font-weight: 500;
       box-shadow: 0 2px 3px #15335404;
     }
-    .letter, .mark {
-      display: grid;
-      place-items: center;
-      flex: none;
-      font-weight: 700;
-      transition: background .16s, color .16s;
-    }
-    .letter {
-      background: var(--tile);
-      color: var(--tile-ink);
-      height: 30px;
-      width: 30px;
-      border-radius: 8px;
-      font-size: 14px;
-    }
     .mark {
+      flex: none;
       height: 22px;
       width: 22px;
       border-radius: 50%;
@@ -307,7 +293,6 @@
       background: var(--tint);
       font-weight: 600;
     }
-    .option:is(.correct, .wrong) .letter { color: white; background: var(--fill); }
     .controls { gap: 20px; }
     .primary {
       flex: none;
@@ -414,7 +399,6 @@
 
     @media (hover: hover) {
       .option:hover:not(:disabled) { background: var(--hover); border-color: var(--blue); }
-      .option:hover:not(:disabled) .letter { background: var(--primary); color: #fff; }
       .primary:hover:not(:disabled) { background: var(--primary-hover); }
       #restart:hover, #hint:hover { color: var(--ink); }
       #open-values:hover, #values button:hover { color: var(--ink); background: var(--track); }
@@ -568,7 +552,6 @@
         <div class="options" id="options" role="group" aria-labelledby="prompt" aria-describedby="use"></div>
         <template id="option">
           <button class="option">
-            <span class="letter"></span>
             <span class="label"></span>
             <svg class="icon mark" viewBox="0 0 24 24" aria-hidden="true"><use/></svg>
           </button>
@@ -10891,7 +10874,7 @@
         title: "Physics Quiz", course: "Marine Engineering", question: "Question", of: "of",
         progress: "Quiz progress", values: "Numerical values", close: "Close numerical values",
         columns: ["Constant", "Symbol", "Value"], show: "Show hint", hide: "Hide hint",
-        next: "Next question", results: "See results", yes: "Correct!", no: letter => `Not quite. ${letter} is correct.`,
+        next: "Next question", results: "See results", yes: "Correct!",
         complete: "Quiz complete", review: "Review missed questions",
         answer: "Correct answer", again: "Try again", language: "Language",
         restart: "Restart quiz", reset: "Restart quiz?", cancel: "Cancel", confirm: "Restart",
@@ -10908,7 +10891,7 @@
         title: "Qüestionari de física", course: "Enginyeria Marina", question: "Pregunta", of: "de",
         progress: "Progrés del qüestionari", values: "Valors numèrics", close: "Tanca els valors numèrics",
         columns: ["Constant", "Símbol", "Valor"], show: "Mostra la pista", hide: "Amaga la pista",
-        next: "Següent", results: "Resultats", yes: "Correcte!", no: letter => `La resposta correcta és la ${letter}.`,
+        next: "Següent", results: "Resultats", yes: "Correcte!",
         complete: "Qüestionari acabat", review: "Repassa les preguntes no encertades",
         answer: "Resposta correcta", again: "Torna-ho a provar", language: "Idioma",
         restart: "Reinicia", reset: "Vols reiniciar el qüestionari?", cancel: "Cancel·la", confirm: "Reinicia",
@@ -10934,7 +10917,7 @@
         title: "Cuestionario de física", course: "Ingeniería Marina", question: "Pregunta", of: "de",
         progress: "Progreso del cuestionario", values: "Valores numéricos", close: "Cerrar los valores numéricos",
         columns: ["Constante", "Símbolo", "Valor"], show: "Mostrar pista", hide: "Ocultar pista",
-        next: "Siguiente", results: "Resultados", yes: "¡Correcto!", no: letter => `La respuesta correcta es la ${letter}.`,
+        next: "Siguiente", results: "Resultados", yes: "¡Correcto!",
         complete: "Cuestionario terminado", review: "Repasa las preguntas no acertadas",
         answer: "Respuesta correcta", again: "Volver a intentarlo", language: "Idioma",
         restart: "Reiniciar", reset: "¿Reiniciar el cuestionario?", cancel: "Cancelar", confirm: "Reiniciar",
@@ -11121,7 +11104,6 @@
       next.querySelector("span").textContent = current === questions.length - 1 ? ui.results : ui.next;
       options.replaceChildren(...item.choices.map((text, i) => {
         const button = byId("option").content.firstElementChild.cloneNode(true);
-        button.querySelector(".letter").textContent = letters[i];
         showText(button.querySelector(".label"), text);
         button.setAttribute("aria-keyshortcuts", letters[i]);
         button.addEventListener("click", () => answer(i));
@@ -11152,7 +11134,13 @@
       }
       toggleHint(false);
       hint.hidden = true;
-      byId("verdict").textContent = correct ? ui.yes : ui.no(letters[item.correct]);
+      const verdict = byId("verdict");
+      verdict.textContent = correct ? ui.yes : ui.answer + ": ";
+      if (!correct) {
+        const answerText = document.createElement("span");
+        showText(answerText, item.choices[item.correct]);
+        verdict.append(answerText);
+      }
       showText(byId("explanation"), item.explanation);
       skip.hidden = true;
       next.hidden = next.disabled = false;

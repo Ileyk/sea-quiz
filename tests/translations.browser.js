@@ -44,7 +44,10 @@
         const choices = copy.choices ?? item.choices;
         check(options.children.length === 4, "Missing options");
         for (const [i, option] of [...options.children].entries()) {
-          check(matches(option.querySelector(".label"), choices[i]), "Choice " + i);
+          check(option.getAttribute("aria-keyshortcuts") === "ABCD"[i], "Wrong shortcut");
+          const label = option.querySelector(".label");
+          check(option.textContent.trim() === label.textContent.trim(), "Unexpected answer prefix");
+          check(matches(label, choices[i]), "Choice " + i);
         }
         hint.click();
         check(!byId("clue").hidden && matches(byId("clue"), copy.hint), "Hint");
@@ -60,6 +63,7 @@
         if (miss) missed.push([copy, choices[item.correct]]);
         options.children[miss ? (item.correct + 1) % 4 : item.correct].click();
         check(options.children[item.correct].classList.contains("correct"), "Wrong answer key");
+        if (miss) check(matches(byId("verdict").querySelector("span"), choices[item.correct]), "Wrong verdict");
         check(matches(byId("explanation"), copy.explanation), "Explanation");
         check(results.filter(r => r.correct).length === current + 1 - missed.length, "Score");
         checkMath(quiz);
