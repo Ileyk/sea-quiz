@@ -520,6 +520,7 @@
       <section class="content" id="intro" aria-labelledby="scoring">
         <h2 id="scoring" tabindex="-1" data-label="scoring"></h2>
         <p id="instructions"></p>
+        <p data-label="valuesTip"></p>
         <div class="topic-row"><span data-label="right"></span><b id="reward"></b></div>
         <div class="topic-row"><span data-label="wrong"></span><b id="penalty"></b></div>
         <div class="topic-row"><span data-label="skipped"></span><b id="neutral"></b></div>
@@ -10868,6 +10869,7 @@
       en: {
         scoring: "How scoring works", start: "Start quiz", skip: "Skip",
         instructions: n => `Answer or skip each of the ${n} questions. You can review missed questions at the end.`,
+        valuesTip: "The “Numerical values” panel highlights any standard constants you need for the current question.",
         right: "Correct answer", wrong: "Incorrect answer", skipped: "Skipped",
         point: "point", points: "points", score: "Score",
         counts: (r, w, s) => `${r} correct · ${w} incorrect · ${s} skipped`,
@@ -10885,6 +10887,7 @@
         fallback: "Aquesta pregunta només està disponible en anglès.",
         scoring: "Com es puntua", start: "Comença el qüestionari", skip: "Salta",
         instructions: n => `Pots respondre o saltar cadascuna de les ${n} preguntes. Al final podràs repassar les que no hagis encertat.`,
+        valuesTip: "El tauler «Valors numèrics» destaca les constants estàndard que necessites per respondre la pregunta actual.",
         right: "Resposta correcta", wrong: "Resposta incorrecta", skipped: "Sense resposta",
         point: "punt", points: "punts", score: "Puntuació",
         counts: (r, w, s) => `${r} correctes · ${w} incorrectes · ${s} sense resposta`,
@@ -10911,6 +10914,7 @@
         fallback: "Esta pregunta solo está disponible en inglés.",
         scoring: "Cómo se puntúa", start: "Empezar el cuestionario", skip: "Omitir",
         instructions: n => `Puedes responder u omitir cada una de las ${n} preguntas. Al final podrás repasar las que no hayas acertado.`,
+        valuesTip: "El panel «Valores numéricos» resalta las constantes estándar que necesitas para responder a la pregunta actual.",
         right: "Respuesta correcta", wrong: "Respuesta incorrecta", skipped: "Sin responder",
         point: "punto", points: "puntos", score: "Puntuación",
         counts: (r, w, s) => `${r} correctas · ${w} incorrectas · ${s} sin responder`,
